@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EDGAR Research Agent — Live &amp; Replay Demo</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>EDGAR Research Agent</h1>
+      <p class="subtitle">SEC EDGAR &amp; XBRL Research Agent · Built by Chafic Charafeddine (<code>ccharafeddine</code>)</p>
+    </div>
+    <div class="controls">
+      <div class="mode-toggle" role="group" aria-label="Execution mode">
+        <button id="btn-demo" class="mode-btn active" type="button">Demo / Replay</button>
+        <button id="btn-live" class="mode-btn" type="button">Live Claude API</button>
+      </div>
+      <span id="health-pill" class="pill">Checking...</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Verified Sample Queries (Phase 2 Live SEC EDGAR Benchmark)</h2>
+      <div id="sample-grid" class="sample-grid"></div>
+
+      <form id="ask-form" class="ask-form">
+        <input id="question-input" type="text" placeholder="Ask about any public company's 10-K, 10-Q, or S-1 metrics..." required />
+        <button id="run-btn" type="submit">Run Research</button>
+      </form>
+      <p id="mode-note" class="hint"></p>
+    </section>
+
+    <section id="result-card" class="card hidden">
+      <div class="result-header">
+        <h2 id="result-title">Research Memo</h2>
+        <div id="telemetry" class="telemetry"></div>
+      </div>
+
+      <div id="badges" class="badges"></div>
+
+      <article id="memo-output" class="memo"></article>
+
+      <details class="trace-box">
+        <summary>Step-by-Step Tool Trace (<span id="trace-count">0</span> calls)</summary>
+        <pre id="trace-output"></pre>
+      </details>
+    </section>
+  </main>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

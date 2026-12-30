@@ -1,0 +1,22 @@
+{
+  "name": "edgar-research-web-demo",
+  "version": "0.1.0",
+  "description": "Thin TypeScript web demo for the SEC EDGAR public-filings research agent using @anthropic-ai/sdk.",
+  "author": "Chafic Charafeddine <ccharafeddine@protonmail.com>",
+  "type": "module",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc && tsc -p tsconfig.worker.json",
+    "start": "node dist/server.js",
+    "test": "node --test test/demo.test.mjs test/demo_only.test.mjs",
+    "check:worker": "tsc -p tsconfig.worker.json"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.52.0",
+    "dotenv": "^16.4.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.0"
+  }
+}

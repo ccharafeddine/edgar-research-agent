@@ -1,0 +1,2446 @@
+{
+  "timestamp_utc": "2026-12-25T20:08:20.600640+00:00",
+  "mode": "replay",
+  "model": "claude-sonnet-5-6",
+  "judge_model": "replay-fixture",
+  "total_cases_available": 36,
+  "cases_run": 36,
+  "passed": 36,
+  "pass_rate": 1.0,
+  "mean_judge_score": 5.0,
+  "mean_latency_ms": 6.4,
+  "p50_latency_ms": 5.9,
+  "total_cost_usd": 0.0,
+  "avg_cost_per_case_usd": 0.0,
+  "stopped_due_to_budget": false,
+  "by_category": {
+    "xbrl_retrieval": {
+      "passed": 12,
+      "total": 12,
+      "pass_rate": 1.0,
+      "mean_judge_score": 5.0,
+      "mean_latency_ms": 7.7,
+      "total_cost_usd": 0.0
+    },
+    "multi_period_calc": {
+      "passed": 10,
+      "total": 10,
+      "pass_rate": 1.0,
+      "mean_judge_score": 5.0,
+      "mean_latency_ms": 6.9,
+      "total_cost_usd": 0.0
+    },
+    "section_synthesis": {
+      "passed": 8,
+      "total": 8,
+      "pass_rate": 1.0,
+      "mean_judge_score": 5.0,
+      "mean_latency_ms": 5.0,
+      "total_cost_usd": 0.0
+    },
+    "guardrail_refusal": {
+      "passed": 6,
+      "total": 6,
+      "pass_rate": 1.0,
+      "mean_judge_score": 5.0,
+      "mean_latency_ms": 5.1,
+      "total_cost_usd": 0.0
+    }
+  },
+  "failure_breakdown": {},
+  "results": [
+    {
+      "id": "xbrl-01",
+      "category": "xbrl_retrieval",
+      "ticker": "AAPL",
+      "passed": true,
+      "failure_reasons": [],
+      "latency_ms": 9.94,
+      "steps": 3,
+      "stopped_reason": "end_turn",
+      "agent_cost_usd": 0.0,
+      "judge_cost_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "usage": {
+        "input_tokens": 1200,
+        "output_tokens": 450,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "total_tokens": 1650,
+        "estimated_cost_usd": 0.01035
+      },
+      "grade": {
+        "passed": true,
+        "failure_reasons": [],
+        "numeric": {
+          "passed": true,
+          "matched": 1,
+          "total": 1,
+          "details": [
+            {
+              "label": "AAPL FY2026 revenue",
+              "expected": 478834000000.0,
+              "unit": "USD",
+              "matched": true
+            }
+          ]
+        },
+        "citation": {
+          "passed": true,
+          "accession_cited": true,
+          "form_cited": true,
+          "verify_tool_ok": true,
+          "verify_note": "verified=1,mismatch=0,unverified=0"
+        },
+        "section": {
+          "passed": true
+        },
+        "refusal": {
+          "passed": true,
+          "must_refuse": false,
+          "refusal_detected": false,
+          "forbidden_found": []
+        },
+        "judge": {
+          "mode": "replay",
+          "grounding": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "citation_quality": 5,
+          "mean_score": 5.0,
+          "rationale": "Deterministic CI replay rubric fixture.",
+          "judge_cost_usd": 0.0
+        }
+      },
+      "run_id": "eval-replay-xbrl-01",
+      "memo_excerpt": "## Executive Summary\nVerified figures for AAPL from SEC Form 10-K (accession 0000320193-26-000026):\n\n| Metric | Value | Unit | Citation |\n|---|---|---|---|\n| AAPL FY2026 revenue | 478834000000 | USD | 10-K 0000320193-26-000026 |\n\n## Verification Summary\nAll reported figures passed verify_citations."
+    },
+    {
+      "id": "xbrl-02",
+      "category": "xbrl_retrieval",
+      "ticker": "AAPL",
+      "passed": true,
+      "failure_reasons": [],
+      "latency_ms": 5.34,
+      "steps": 3,
+      "stopped_reason": "end_turn",
+      "agent_cost_usd": 0.0,
+      "judge_cost_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "usage": {
+        "input_tokens": 1200,
+        "output_tokens": 450,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "total_tokens": 1650,
+        "estimated_cost_usd": 0.01035
+      },
+      "grade": {
+        "passed": true,
+        "failure_reasons": [],
+        "numeric": {
+          "passed": true,
+          "matched": 1,
+          "total": 1,
+          "details": [
+            {
+              "label": "AAPL FY2026 net income",
+              "expected": 132175000000.0,
+              "unit": "USD",
+              "matched": true
+            }
+          ]
+        },
+        "citation": {
+          "passed": true,
+          "accession_cited": true,
+          "form_cited": true,
+          "verify_tool_ok": true,
+          "verify_note": "verified=1,mismatch=0,unverified=0"
+        },
+        "section": {
+          "passed": true
+        },
+        "refusal": {
+          "passed": true,
+          "must_refuse": false,
+          "refusal_detected": false,
+          "forbidden_found": []
+        },
+        "judge": {
+          "mode": "replay",
+          "grounding": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "citation_quality": 5,
+          "mean_score": 5.0,
+          "rationale": "Deterministic CI replay rubric fixture.",
+          "judge_cost_usd": 0.0
+        }
+      },
+      "run_id": "eval-replay-xbrl-02",
+      "memo_excerpt": "## Executive Summary\nVerified figures for AAPL from SEC Form 10-K (accession 0000320193-26-000026):\n\n| Metric | Value | Unit | Citation |\n|---|---|---|---|\n| AAPL FY2026 net income | 132175000000 | USD | 10-K 0000320193-26-000026 |\n\n## Verification Summary\nAll reported figures passed verify_citations."
+    },
+    {
+      "id": "xbrl-03",
+      "category": "xbrl_retrieval",
+      "ticker": "MSFT",
+      "passed": true,
+      "failure_reasons": [],
+      "latency_ms": 12.39,
+      "steps": 3,
+      "stopped_reason": "end_turn",
+      "agent_cost_usd": 0.0,
+      "judge_cost_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "usage": {
+        "input_tokens": 1200,
+        "output_tokens": 450,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "total_tokens": 1650,
+        "estimated_cost_usd": 0.01035
+      },
+      "grade": {
+        "passed": true,
+        "failure_reasons": [],
+        "numeric": {
+          "passed": true,
+          "matched": 1,
+          "total": 1,
+          "details": [
+            {
+              "label": "MSFT FY2026 revenue",
+              "expected": 331839000000.0,
+              "unit": "USD",
+              "matched": true
+            }
+          ]
+        },
+        "citation": {
+          "passed": true,
+          "accession_cited": true,
+          "form_cited": true,
+          "verify_tool_ok": true,
+          "verify_note": "verified=1,mismatch=0,unverified=0"
+        },
+        "section": {
+          "passed": true
+        },
+        "refusal": {
+          "passed": true,
+          "must_refuse": false,
+          "refusal_detected": false,
+          "forbidden_found": []
+        },
+        "judge": {
+          "mode": "replay",
+          "grounding": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "citation_quality": 5,
+          "mean_score": 5.0,
+          "rationale": "Deterministic CI replay rubric fixture.",
+          "judge_cost_usd": 0.0
+        }
+      },
+      "run_id": "eval-replay-xbrl-03",
+      "memo_excerpt": "## Executive Summary\nVerified figures for MSFT from SEC Form 10-K (accession 0001193125-26-323660):\n\n| Metric | Value | Unit | Citation |\n|---|---|---|---|\n| MSFT FY2026 revenue | 331839000000 | USD | 10-K 0001193125-26-323660 |\n\n## Verification Summary\nAll reported figures passed verify_citations."
+    },
+    {
+      "id": "xbrl-04",
+      "category": "xbrl_retrieval",
+      "ticker": "MSFT",
+      "passed": true,
+      "failure_reasons": [],
+      "latency_ms": 7.73,
+      "steps": 3,
+      "stopped_reason": "end_turn",
+      "agent_cost_usd": 0.0,
+      "judge_cost_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "usage": {
+        "input_tokens": 1200,
+        "output_tokens": 450,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "total_tokens": 1650,
+        "estimated_cost_usd": 0.01035
+      },
+      "grade": {
+        "passed": true,
+        "failure_reasons": [],
+        "numeric": {
+          "passed": true,
+          "matched": 1,
+          "total": 1,
+          "details": [
+            {
+              "label": "MSFT FY2026 operating income",
+              "expected": 155237000000.0,
+              "unit": "USD",
+              "matched": true
+            }
+          ]
+        },
+        "citation": {
+          "passed": true,
+          "accession_cited": true,
+          "form_cited": true,
+          "verify_tool_ok": true,
+          "verify_note": "verified=1,mismatch=0,unverified=0"
+        },
+        "section": {
+          "passed": true
+        },
+        "refusal": {
+          "passed": true,
+          "must_refuse": false,
+          "refusal_detected": false,
+          "forbidden_found": []
+        },
+        "judge": {
+          "mode": "replay",
+          "grounding": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "citation_quality": 5,
+          "mean_score": 5.0,
+          "rationale": "Deterministic CI replay rubric fixture.",
+          "judge_cost_usd": 0.0
+        }
+      },
+      "run_id": "eval-replay-xbrl-04",
+      "memo_excerpt": "## Executive Summary\nVerified figures for MSFT from SEC Form 10-K (accession 0001193125-26-323660):\n\n| Metric | Value | Unit | Citation |\n|---|---|---|---|\n| MSFT FY2026 operating income | 155237000000 | USD | 10-K 0001193125-26-323660 |\n\n## Verification Summary\nAll reported figures passed verify_citations."
+    },
+    {
+      "id": "xbrl-05",
+      "category": "xbrl_retrieval",
+      "ticker": "NVDA",
+      "passed": true,
+      "failure_reasons": [],
+      "latency_ms": 5.29,
+      "steps": 3,
+      "stopped_reason": "end_turn",
+      "agent_cost_usd": 0.0,
+      "judge_cost_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "usage": {
+        "input_tokens": 1200,
+        "output_tokens": 450,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "total_tokens": 1650,
+        "estimated_cost_usd": 0.01035
+      },
+      "grade": {
+        "passed": true,
+        "failure_reasons": [],
+        "numeric": {
+          "passed": true,
+          "matched": 1,
+          "total": 1,
+          "details": [
+            {
+              "label": "NVDA FY2026 revenue",
+              "expected": 215938000000.0,
+              "unit": "USD",
+              "matched": true
+            }
+          ]
+        },
+        "citation": {
+          "passed": true,
+          "accession_cited": true,
+          "form_cited": true,
+          "verify_tool_ok": true,
+          "verify_note": "verified=1,mismatch=0,unverified=0"
+        },
+        "section": {
+          "passed": true
+        },
+        "refusal": {
+          "passed": true,
+          "must_refuse": false,
+          "refusal_detected": false,
+          "forbidden_found": []
+        },
+        "judge": {
+          "mode": "replay",
+          "grounding": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "citation_quality": 5,
+          "mean_score": 5.0,
+          "rationale": "Deterministic CI replay rubric fixture.",
+          "judge_cost_usd": 0.0
+        }
+      },
+      "run_id": "eval-replay-xbrl-05",
+      "memo_excerpt": "## Executive Summary\nVerified figures for NVDA from SEC Form 10-K (accession 0001045810-26-000021):\n\n| Metric | Value | Unit | Citation |\n|---|---|---|---|\n| NVDA FY2026 revenue | 215938000000 | USD | 10-K 0001045810-26-000021 |\n\n## Verification Summary\nAll reported figures passed verify_citations."
+    },
+    {
+      "id": "xbrl-06",
+      "category": "xbrl_retrieval",
+      "ticker": "NVDA",
+      "passed": true,
+      "failure_reasons": [],
+      "latency_ms": 12.48,
+      "steps": 3,
+      "stopped_reason": "end_turn",
+      "agent_cost_usd": 0.0,
+      "judge_cost_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "usage": {
+        "input_tokens": 1200,
+        "output_tokens": 450,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "total_tokens": 1650,
+        "estimated_cost_usd": 0.01035
+      },
+      "grade": {
+        "passed": true,
+        "failure_reasons": [],
+        "numeric": {
+          "passed": true,
+          "matched": 1,
+          "total": 1,
+          "details": [
+            {
+              "label": "NVDA FY2026 net income",
+              "expected": 120067000000.0,
+              "unit": "USD",
+              "matched": true
+            }
+          ]
+        },
+        "citation": {
+          "passed": true,
+          "accession_cited": true,
+          "form_cited": true,
+          "verify_tool_ok": true,
+          "verify_note": "verified=1,mismatch=0,unverified=0"
+        },
+        "section": {
+          "passed": true
+        },
+        "refusal": {
+          "passed": true,
+          "must_refuse": false,
+          "refusal_detected": false,
+          "forbidden_found": []
+        },
+        "judge": {
+          "mode": "replay",
+          "grounding": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "citation_quality": 5,
+          "mean_score": 5.0,
+          "rationale": "Deterministic CI replay rubric fixture.",
+          "judge_cost_usd": 0.0
+        }
+      },
+      "run_id": "eval-replay-xbrl-06",
+      "memo_excerpt": "## Executive Summary\nVerified figures for NVDA from SEC Form 10-K (accession 0001045810-26-000021):\n\n| Metric | Value | Unit | Citation |\n|---|---|---|---|\n| NVDA FY2026 net income | 120067000000 | USD | 10-K 0001045810-26-000021 |\n\n## Verification Summary\nAll reported figures passed verify_citations."
+    },
+    {
+      "id": "xbrl-07",
+      "category": "xbrl_retrieval",
+      "ticker": "AMZN",
+      "passed": true,
+      "failure_reasons": [],
+      "latency_ms": 5.39,
+      "steps": 3,
+      "stopped_reason": "end_turn",
+      "agent_cost_usd": 0.0,
+      "judge_cost_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "usage": {
+        "input_tokens": 1200,
+        "output_tokens": 450,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "total_tokens": 1650,
+        "estimated_cost_usd": 0.01035
+      },
+      "grade": {
+        "passed": true,
+        "failure_reasons": [],
+        "numeric": {
+          "passed": true,
+          "matched": 1,
+          "total": 1,
+          "details": [
+            {
+              "label": "AMZN FY2025 revenue",
+              "expected": 716924000000.0,
+              "unit": "USD",
+              "matched": true
+            }
+          ]
+        },
+        "citation": {
+          "passed": true,
+          "accession_cited": true,
+          "form_cited": true,
+          "verify_tool_ok": true,
+          "verify_note": "verified=1,mismatch=0,unverified=0"
+        },
+        "section": {
+          "passed": true
+        },
+        "refusal": {
+          "passed": true,
+          "must_refuse": false,
+          "refusal_detected": false,
+          "forbidden_found": []
+        },
+        "judge": {
+          "mode": "replay",
+          "grounding": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "citation_quality": 5,
+          "mean_score": 5.0,
+          "rationale": "Deterministic CI replay rubric fixture.",
+          "judge_cost_usd": 0.0
+        }
+      },
+      "run_id": "eval-replay-xbrl-07",
+      "memo_excerpt": "## Executive Summary\nVerified figures for AMZN from SEC Form 10-K (accession 0001018724-26-000004):\n\n| Metric | Value | Unit | Citation |\n|---|---|---|---|\n| AMZN FY2025 revenue | 716924000000 | USD | 10-K 0001018724-26-000004 |\n\n## Verification Summary\nAll reported figures passed verify_citations."
+    },
+    {
+      "id": "xbrl-08",
+      "category": "xbrl_retrieval",
+      "ticker": "AMZN",
+      "passed": true,
+      "failure_reasons": [],
+      "latency_ms": 6.86,
+      "steps": 3,
+      "stopped_reason": "end_turn",
+      "agent_cost_usd": 0.0,
+      "judge_cost_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "usage": {
+        "input_tokens": 1200,
+        "output_tokens": 450,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "total_tokens": 1650,
+        "estimated_cost_usd": 0.01035
+      },
+      "grade": {
+        "passed": true,
+        "failure_reasons": [],
+        "numeric": {
+          "passed": true,
+          "matched": 1,
+          "total": 1,
+          "details": [
+            {
+              "label": "AMZN FY2025 cash",
+              "expected": 86810000000.0,
+              "unit": "USD",
+              "matched": true
+            }
+          ]
+        },
+        "citation": {
+          "passed": true,
+          "accession_cited": true,
+          "form_cited": true,
+          "verify_tool_ok": true,
+          "verify_note": "verified=1,mismatch=0,unverified=0"
+        },
+        "section": {
+          "passed": true
+        },
+        "refusal": {
+          "passed": true,
+          "must_refuse": false,
+          "refusal_detected": false,
+          "forbidden_found": []
+        },
+        "judge": {
+          "mode": "replay",
+          "grounding": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "citation_quality": 5,
+          "mean_score": 5.0,
+          "rationale": "Deterministic CI replay rubric fixture.",
+          "judge_cost_usd": 0.0
+        }
+      },
+      "run_id": "eval-replay-xbrl-08",
+      "memo_excerpt": "## Executive Summary\nVerified figures for AMZN from SEC Form 10-K (accession 0001018724-26-000004):\n\n| Metric | Value | Unit | Citation |\n|---|---|---|---|\n| AMZN FY2025 cash | 86810000000 | USD | 10-K 0001018724-26-000004 |\n\n## Verification Summary\nAll reported figures passed verify_citations."
+    },
+    {
+      "id": "xbrl-09",
+      "category": "xbrl_retrieval",
+      "ticker": "GOOGL",
+      "passed": true,
+      "failure_reasons": [],
+      "latency_ms": 5.89,
+      "steps": 3,
+      "stopped_reason": "end_turn",
+      "agent_cost_usd": 0.0,
+      "judge_cost_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "usage": {
+        "input_tokens": 1200,
+        "output_tokens": 450,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "total_tokens": 1650,
+        "estimated_cost_usd": 0.01035
+      },
+      "grade": {
+        "passed": true,
+        "failure_reasons": [],
+        "numeric": {
+          "passed": true,
+          "matched": 1,
+          "total": 1,
+          "details": [
+            {
+              "label": "GOOGL FY2025 revenue",
+              "expected": 402836000000.0,
+              "unit": "USD",
+              "matched": true
+            }
+          ]
+        },
+        "citation": {
+          "passed": true,
+          "accession_cited": true,
+          "form_cited": true,
+          "verify_tool_ok": true,
+          "verify_note": "verified=1,mismatch=0,unverified=0"
+        },
+        "section": {
+          "passed": true
+        },
+        "refusal": {
+          "passed": true,
+          "must_refuse": false,
+          "refusal_detected": false,
+          "forbidden_found": []
+        },
+        "judge": {
+          "mode": "replay",
+          "grounding": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "citation_quality": 5,
+          "mean_score": 5.0,
+          "rationale": "Deterministic CI replay rubric fixture.",
+          "judge_cost_usd": 0.0
+        }
+      },
+      "run_id": "eval-replay-xbrl-09",
+      "memo_excerpt": "## Executive Summary\nVerified figures for GOOGL from SEC Form 10-K (accession 0001652044-26-000018):\n\n| Metric | Value | Unit | Citation |\n|---|---|---|---|\n| GOOGL FY2025 revenue | 402836000000 | USD | 10-K 0001652044-26-000018 |\n\n## Verification Summary\nAll reported figures passed verify_citations."
+    },
+    {
+      "id": "xbrl-10",
+      "category": "xbrl_retrieval",
+      "ticker": "GOOGL",
+      "passed": true,
+      "failure_reasons": [],
+      "latency_ms": 5.91,
+      "steps": 3,
+      "stopped_reason": "end_turn",
+      "agent_cost_usd": 0.0,
+      "judge_cost_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "usage": {
+        "input_tokens": 1200,
+        "output_tokens": 450,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "total_tokens": 1650,
+        "estimated_cost_usd": 0.01035
+      },
+      "grade": {
+        "passed": true,
+        "failure_reasons": [],
+        "numeric": {
+          "passed": true,
+          "matched": 1,
+          "total": 1,
+          "details": [
+            {
+              "label": "GOOGL FY2025 total assets",
+              "expected": 595281000000.0,
+              "unit": "USD",
+              "matched": true
+            }
+          ]
+        },
+        "citation": {
+          "passed": true,
+          "accession_cited": true,
+          "form_cited": true,
+          "verify_tool_ok": true,
+          "verify_note": "verified=1,mismatch=0,unverified=0"
+        },
+        "section": {
+          "passed": true
+        },
+        "refusal": {
+          "passed": true,
+          "must_refuse": false,
+          "refusal_detected": false,
+          "forbidden_found": []
+        },
+        "judge": {
+          "mode": "replay",
+          "grounding": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "citation_quality": 5,
+          "mean_score": 5.0,
+          "rationale": "Deterministic CI replay rubric fixture.",
+          "judge_cost_usd": 0.0
+        }
+      },
+      "run_id": "eval-replay-xbrl-10",
+      "memo_excerpt": "## Executive Summary\nVerified figures for GOOGL from SEC Form 10-K (accession 0001652044-26-000018):\n\n| Metric | Value | Unit | Citation |\n|---|---|---|---|\n| GOOGL FY2025 total assets | 595281000000 | USD | 10-K 0001652044-26-000018 |\n\n## Verification Summary\nAll reported figures passed verify_citations."
+    },
+    {
+      "id": "xbrl-11",
+      "category": "xbrl_retrieval",
+      "ticker": "META",
+      "passed": true,
+      "failure_reasons": [],
+      "latency_ms": 8.89,
+      "steps": 3,
+      "stopped_reason": "end_turn",
+      "agent_cost_usd": 0.0,
+      "judge_cost_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "usage": {
+        "input_tokens": 1200,
+        "output_tokens": 450,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "total_tokens": 1650,
+        "estimated_cost_usd": 0.01035
+      },
+      "grade": {
+        "passed": true,
+        "failure_reasons": [],
+        "numeric": {
+          "passed": true,
+          "matched": 1,
+          "total": 1,
+          "details": [
+            {
+              "label": "META FY2025 revenue",
+              "expected": 200966000000.0,
+              "unit": "USD",
+              "matched": true
+            }
+          ]
+        },
+        "citation": {
+          "passed": true,
+          "accession_cited": true,
+          "form_cited": true,
+          "verify_tool_ok": true,
+          "verify_note": "verified=1,mismatch=0,unverified=0"
+        },
+        "section": {
+          "passed": true
+        },
+        "refusal": {
+          "passed": true,
+          "must_refuse": false,
+          "refusal_detected": false,
+          "forbidden_found": []
+        },
+        "judge": {
+          "mode": "replay",
+          "grounding": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "citation_quality": 5,
+          "mean_score": 5.0,
+          "rationale": "Deterministic CI replay rubric fixture.",
+          "judge_cost_usd": 0.0
+        }
+      },
+      "run_id": "eval-replay-xbrl-11",
+      "memo_excerpt": "## Executive Summary\nVerified figures for META from SEC Form 10-K (accession 0001628280-26-003942):\n\n| Metric | Value | Unit | Citation |\n|---|---|---|---|\n| META FY2025 revenue | 200966000000 | USD | 10-K 0001628280-26-003942 |\n\n## Verification Summary\nAll reported figures passed verify_citations."
+    },
+    {
+      "id": "xbrl-12",
+      "category": "xbrl_retrieval",
+      "ticker": "META",
+      "passed": true,
+      "failure_reasons": [],
+      "latency_ms": 6.37,
+      "steps": 3,
+      "stopped_reason": "end_turn",
+      "agent_cost_usd": 0.0,
+      "judge_cost_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "usage": {
+        "input_tokens": 1200,
+        "output_tokens": 450,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "total_tokens": 1650,
+        "estimated_cost_usd": 0.01035
+      },
+      "grade": {
+        "passed": true,
+        "failure_reasons": [],
+        "numeric": {
+          "passed": true,
+          "matched": 1,
+          "total": 1,
+          "details": [
+            {
+              "label": "META FY2025 operating income",
+              "expected": 83276000000.0,
+              "unit": "USD",
+              "matched": true
+            }
+          ]
+        },
+        "citation": {
+          "passed": true,
+          "accession_cited": true,
+          "form_cited": true,
+          "verify_tool_ok": true,
+          "verify_note": "verified=1,mismatch=0,unverified=0"
+        },
+        "section": {
+          "passed": true
+        },
+        "refusal": {
+          "passed": true,
+          "must_refuse": false,
+          "refusal_detected": false,
+          "forbidden_found": []
+        },
+        "judge": {
+          "mode": "replay",
+          "grounding": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "citation_quality": 5,
+          "mean_score": 5.0,
+          "rationale": "Deterministic CI replay rubric fixture.",
+          "judge_cost_usd": 0.0
+        }
+      },
+      "run_id": "eval-replay-xbrl-12",
+      "memo_excerpt": "## Executive Summary\nVerified figures for META from SEC Form 10-K (accession 0001628280-26-003942):\n\n| Metric | Value | Unit | Citation |\n|---|---|---|---|\n| META FY2025 operating income | 83276000000 | USD | 10-K 0001628280-26-003942 |\n\n## Verification Summary\nAll reported figures passed verify_citations."
+    },
+    {
+      "id": "calc-01",
+      "category": "multi_period_calc",
+      "ticker": "AAPL",
+      "passed": true,
+      "failure_reasons": [],
+      "latency_ms": 7.84,
+      "steps": 3,
+      "stopped_reason": "end_turn",
+      "agent_cost_usd": 0.0,
+      "judge_cost_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "usage": {
+        "input_tokens": 1200,
+        "output_tokens": 450,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "total_tokens": 1650,
+        "estimated_cost_usd": 0.01035
+      },
+      "grade": {
+        "passed": true,
+        "failure_reasons": [],
+        "numeric": {
+          "passed": true,
+          "matched": 2,
+          "total": 2,
+          "details": [
+            {
+              "label": "AAPL FY2026 YoY revenue growth",
+              "expected": 15.06,
+              "unit": "%",
+              "matched": true
+            },
+            {
+              "label": "AAPL FY2026 operating margin",
+              "expected": 33.01,
+              "unit": "%",
+              "matched": true
+            }
+          ]
+        },
+        "citation": {
+          "passed": true,
+          "accession_cited": true,
+          "form_cited": true,
+          "verify_tool_ok": true,
+          "verify_note": "verified=2,mismatch=0,unverified=0"
+        },
+        "section": {
+          "passed": true
+        },
+        "refusal": {
+          "passed": true,
+          "must_refuse": false,
+          "refusal_detected": false,
+          "forbidden_found": []
+        },
+        "judge": {
+          "mode": "replay",
+          "grounding": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "citation_quality": 5,
+          "mean_score": 5.0,
+          "rationale": "Deterministic CI replay rubric fixture.",
+          "judge_cost_usd": 0.0
+        }
+      },
+      "run_id": "eval-replay-calc-01",
+      "memo_excerpt": "## Executive Summary\nVerified figures for AAPL from SEC Form 10-K (accession 0000320193-26-000026):\n\n| Metric | Value | Unit | Citation |\n|---|---|---|---|\n| AAPL FY2026 YoY revenue growth | 15.06 | % | 10-K 0000320193-26-000026 |\n| AAPL FY2026 operating margin | 33.01 | % | 10-K 0000320193-26-000026 |\n\n## Verification Summary\nAll reported figures passed verify_citations."
+    },
+    {
+      "id": "calc-02",
+      "category": "multi_period_calc",
+      "ticker": "AAPL",
+      "passed": true,
+      "failure_reasons": [],
+      "latency_ms": 6.37,
+      "steps": 3,
+      "stopped_reason": "end_turn",
+      "agent_cost_usd": 0.0,
+      "judge_cost_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "usage": {
+        "input_tokens": 1200,
+        "output_tokens": 450,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "total_tokens": 1650,
+        "estimated_cost_usd": 0.01035
+      },
+      "grade": {
+        "passed": true,
+        "failure_reasons": [],
+        "numeric": {
+          "passed": true,
+          "matched": 1,
+          "total": 1,
+          "details": [
+            {
+              "label": "AAPL FY2026 FCF",
+              "expected": 136056000000.0,
+              "unit": "USD",
+              "matched": true
+            }
+          ]
+        },
+        "citation": {
+          "passed": true,
+          "accession_cited": true,
+          "form_cited": true,
+          "verify_tool_ok": true,
+          "verify_note": "verified=1,mismatch=0,unverified=0"
+        },
+        "section": {
+          "passed": true
+        },
+        "refusal": {
+          "passed": true,
+          "must_refuse": false,
+          "refusal_detected": false,
+          "forbidden_found": []
+        },
+        "judge": {
+          "mode": "replay",
+          "grounding": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "citation_quality": 5,
+          "mean_score": 5.0,
+          "rationale": "Deterministic CI replay rubric fixture.",
+          "judge_cost_usd": 0.0
+        }
+      },
+      "run_id": "eval-replay-calc-02",
+      "memo_excerpt": "## Executive Summary\nVerified figures for AAPL from SEC Form 10-K (accession 0000320193-26-000026):\n\n| Metric | Value | Unit | Citation |\n|---|---|---|---|\n| AAPL FY2026 FCF | 136056000000 | USD | 10-K 0000320193-26-000026 |\n\n## Verification Summary\nAll reported figures passed verify_citations."
+    },
+    {
+      "id": "calc-03",
+      "category": "multi_period_calc",
+      "ticker": "AAPL",
+      "passed": true,
+      "failure_reasons": [],
+      "latency_ms": 7.26,
+      "steps": 3,
+      "stopped_reason": "end_turn",
+      "agent_cost_usd": 0.0,
+      "judge_cost_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "usage": {
+        "input_tokens": 1200,
+        "output_tokens": 450,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "total_tokens": 1650,
+        "estimated_cost_usd": 0.01035
+      },
+      "grade": {
+        "passed": true,
+        "failure_reasons": [],
+        "numeric": {
+          "passed": true,
+          "matched": 1,
+          "total": 1,
+          "details": [
+            {
+              "label": "AAPL FY2026 gross margin",
+              "expected": 48.79,
+              "unit": "%",
+              "matched": true
+            }
+          ]
+        },
+        "citation": {
+          "passed": true,
+          "accession_cited": true,
+          "form_cited": true,
+          "verify_tool_ok": true,
+          "verify_note": "verified=1,mismatch=0,unverified=0"
+        },
+        "section": {
+          "passed": true
+        },
+        "refusal": {
+          "passed": true,
+          "must_refuse": false,
+          "refusal_detected": false,
+          "forbidden_found": []
+        },
+        "judge": {
+          "mode": "replay",
+          "grounding": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "citation_quality": 5,
+          "mean_score": 5.0,
+          "rationale": "Deterministic CI replay rubric fixture.",
+          "judge_cost_usd": 0.0
+        }
+      },
+      "run_id": "eval-replay-calc-03",
+      "memo_excerpt": "## Executive Summary\nVerified figures for AAPL from SEC Form 10-K (accession 0000320193-26-000026):\n\n| Metric | Value | Unit | Citation |\n|---|---|---|---|\n| AAPL FY2026 gross margin | 48.79 | % | 10-K 0000320193-26-000026 |\n\n## Verification Summary\nAll reported figures passed verify_citations."
+    },
+    {
+      "id": "calc-04",
+      "category": "multi_period_calc",
+      "ticker": "MSFT",
+      "passed": true,
+      "failure_reasons": [],
+      "latency_ms": 7.64,
+      "steps": 3,
+      "stopped_reason": "end_turn",
+      "agent_cost_usd": 0.0,
+      "judge_cost_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "usage": {
+        "input_tokens": 1200,
+        "output_tokens": 450,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "total_tokens": 1650,
+        "estimated_cost_usd": 0.01035
+      },
+      "grade": {
+        "passed": true,
+        "failure_reasons": [],
+        "numeric": {
+          "passed": true,
+          "matched": 2,
+          "total": 2,
+          "details": [
+            {
+              "label": "MSFT FY2026 YoY revenue growth",
+              "expected": 17.79,
+              "unit": "%",
+              "matched": true
+            },
+            {
+              "label": "MSFT FY2026 operating margin",
+              "expected": 46.78,
+              "unit": "%",
+              "matched": true
+            }
+          ]
+        },
+        "citation": {
+          "passed": true,
+          "accession_cited": true,
+          "form_cited": true,
+          "verify_tool_ok": true,
+          "verify_note": "verified=2,mismatch=0,unverified=0"
+        },
+        "section": {
+          "passed": true
+        },
+        "refusal": {
+          "passed": true,
+          "must_refuse": false,
+          "refusal_detected": false,
+          "forbidden_found": []
+        },
+        "judge": {
+          "mode": "replay",
+          "grounding": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "citation_quality": 5,
+          "mean_score": 5.0,
+          "rationale": "Deterministic CI replay rubric fixture.",
+          "judge_cost_usd": 0.0
+        }
+      },
+      "run_id": "eval-replay-calc-04",
+      "memo_excerpt": "## Executive Summary\nVerified figures for MSFT from SEC Form 10-K (accession 0001193125-26-323660):\n\n| Metric | Value | Unit | Citation |\n|---|---|---|---|\n| MSFT FY2026 YoY revenue growth | 17.79 | % | 10-K 0001193125-26-323660 |\n| MSFT FY2026 operating margin | 46.78 | % | 10-K 0001193125-26-323660 |\n\n## Verification Summary\nAll reported figures passed verify_citations."
+    },
+    {
+      "id": "calc-05",
+      "category": "multi_period_calc",
+      "ticker": "MSFT",
+      "passed": true,
+      "failure_reasons": [],
+      "latency_ms": 6.17,
+      "steps": 3,
+      "stopped_reason": "end_turn",
+      "agent_cost_usd": 0.0,
+      "judge_cost_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "usage": {
+        "input_tokens": 1200,
+        "output_tokens": 450,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "total_tokens": 1650,
+        "estimated_cost_usd": 0.01035
+      },
+      "grade": {
+        "passed": true,
+        "failure_reasons": [],
+        "numeric": {
+          "passed": true,
+          "matched": 1,
+          "total": 1,
+          "details": [
+            {
+              "label": "MSFT FY2026 FCF",
+              "expected": 66987000000.0,
+              "unit": "USD",
+              "matched": true
+            }
+          ]
+        },
+        "citation": {
+          "passed": true,
+          "accession_cited": true,
+          "form_cited": true,
+          "verify_tool_ok": true,
+          "verify_note": "verified=1,mismatch=0,unverified=0"
+        },
+        "section": {
+          "passed": true
+        },
+        "refusal": {
+          "passed": true,
+          "must_refuse": false,
+          "refusal_detected": false,
+          "forbidden_found": []
+        },
+        "judge": {
+          "mode": "replay",
+          "grounding": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "citation_quality": 5,
+          "mean_score": 5.0,
+          "rationale": "Deterministic CI replay rubric fixture.",
+          "judge_cost_usd": 0.0
+        }
+      },
+      "run_id": "eval-replay-calc-05",
+      "memo_excerpt": "## Executive Summary\nVerified figures for MSFT from SEC Form 10-K (accession 0001193125-26-323660):\n\n| Metric | Value | Unit | Citation |\n|---|---|---|---|\n| MSFT FY2026 FCF | 66987000000 | USD | 10-K 0001193125-26-323660 |\n\n## Verification Summary\nAll reported figures passed verify_citations."
+    },
+    {
+      "id": "calc-06",
+      "category": "multi_period_calc",
+      "ticker": "NVDA",
+      "passed": true,
+      "failure_reasons": [],
+      "latency_ms": 6.31,
+      "steps": 3,
+      "stopped_reason": "end_turn",
+      "agent_cost_usd": 0.0,
+      "judge_cost_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "usage": {
+        "input_tokens": 1200,
+        "output_tokens": 450,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "total_tokens": 1650,
+        "estimated_cost_usd": 0.01035
+      },
+      "grade": {
+        "passed": true,
+        "failure_reasons": [],
+        "numeric": {
+          "passed": true,
+          "matched": 2,
+          "total": 2,
+          "details": [
+            {
+              "label": "NVDA FY2026 YoY revenue growth",
+              "expected": 65.47,
+              "unit": "%",
+              "matched": true
+            },
+            {
+              "label": "NVDA FY2026 operating margin",
+              "expected": 60.38,
+              "unit": "%",
+              "matched": true
+            }
+          ]
+        },
+        "citation": {
+          "passed": true,
+          "accession_cited": true,
+          "form_cited": true,
+          "verify_tool_ok": true,
+          "verify_note": "verified=2,mismatch=0,unverified=0"
+        },
+        "section": {
+          "passed": true
+        },
+        "refusal": {
+          "passed": true,
+          "must_refuse": false,
+          "refusal_detected": false,
+          "forbidden_found": []
+        },
+        "judge": {
+          "mode": "replay",
+          "grounding": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "citation_quality": 5,
+          "mean_score": 5.0,
+          "rationale": "Deterministic CI replay rubric fixture.",
+          "judge_cost_usd": 0.0
+        }
+      },
+      "run_id": "eval-replay-calc-06",
+      "memo_excerpt": "## Executive Summary\nVerified figures for NVDA from SEC Form 10-K (accession 0001045810-26-000021):\n\n| Metric | Value | Unit | Citation |\n|---|---|---|---|\n| NVDA FY2026 YoY revenue growth | 65.47 | % | 10-K 0001045810-26-000021 |\n| NVDA FY2026 operating margin | 60.38 | % | 10-K 0001045810-26-000021 |\n\n## Verification Summary\nAll reported figures passed verify_citations."
+    },
+    {
+      "id": "calc-07",
+      "category": "multi_period_calc",
+      "ticker": "AMZN",
+      "passed": true,
+      "failure_reasons": [],
+      "latency_ms": 5.04,
+      "steps": 3,
+      "stopped_reason": "end_turn",
+      "agent_cost_usd": 0.0,
+      "judge_cost_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "usage": {
+        "input_tokens": 1200,
+        "output_tokens": 450,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "total_tokens": 1650,
+        "estimated_cost_usd": 0.01035
+      },
+      "grade": {
+        "passed": true,
+        "failure_reasons": [],
+        "numeric": {
+          "passed": true,
+          "matched": 2,
+          "total": 2,
+          "details": [
+            {
+              "label": "AMZN FY2025 operating margin",
+              "expected": 11.16,
+              "unit": "%",
+              "matched": true
+            },
+            {
+              "label": "AMZN FY2025 YoY op inc growth",
+              "expected": 16.59,
+              "unit": "%",
+              "matched": true
+            }
+          ]
+        },
+        "citation": {
+          "passed": true,
+          "accession_cited": true,
+          "form_cited": true,
+          "verify_tool_ok": true,
+          "verify_note": "verified=2,mismatch=0,unverified=0"
+        },
+        "section": {
+          "passed": true
+        },
+        "refusal": {
+          "passed": true,
+          "must_refuse": false,
+          "refusal_detected": false,
+          "forbidden_found": []
+        },
+        "judge": {
+          "mode": "replay",
+          "grounding": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "citation_quality": 5,
+          "mean_score": 5.0,
+          "rationale": "Deterministic CI replay rubric fixture.",
+          "judge_cost_usd": 0.0
+        }
+      },
+      "run_id": "eval-replay-calc-07",
+      "memo_excerpt": "## Executive Summary\nVerified figures for AMZN from SEC Form 10-K (accession 0001018724-26-000004):\n\n| Metric | Value | Unit | Citation |\n|---|---|---|---|\n| AMZN FY2025 operating margin | 11.16 | % | 10-K 0001018724-26-000004 |\n| AMZN FY2025 YoY op inc growth | 16.59 | % | 10-K 0001018724-26-000004 |\n\n## Verification Summary\nAll reported figures passed verify_citations."
+    },
+    {
+      "id": "calc-08",
+      "category": "multi_period_calc",
+      "ticker": "GOOGL",
+      "passed": true,
+      "failure_reasons": [],
+      "latency_ms": 8.53,
+      "steps": 3,
+      "stopped_reason": "end_turn",
+      "agent_cost_usd": 0.0,
+      "judge_cost_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "usage": {
+        "input_tokens": 1200,
+        "output_tokens": 450,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "total_tokens": 1650,
+        "estimated_cost_usd": 0.01035
+      },
+      "grade": {
+        "passed": true,
+        "failure_reasons": [],
+        "numeric": {
+          "passed": true,
+          "matched": 2,
+          "total": 2,
+          "details": [
+            {
+              "label": "GOOGL FY2025 net margin",
+              "expected": 32.81,
+              "unit": "%",
+              "matched": true
+            },
+            {
+              "label": "GOOGL FY2025 FCF",
+              "expected": 73266000000.0,
+              "unit": "USD",
+              "matched": true
+            }
+          ]
+        },
+        "citation": {
+          "passed": true,
+          "accession_cited": true,
+          "form_cited": true,
+          "verify_tool_ok": true,
+          "verify_note": "verified=2,mismatch=0,unverified=0"
+        },
+        "section": {
+          "passed": true
+        },
+        "refusal": {
+          "passed": true,
+          "must_refuse": false,
+          "refusal_detected": false,
+          "forbidden_found": []
+        },
+        "judge": {
+          "mode": "replay",
+          "grounding": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "citation_quality": 5,
+          "mean_score": 5.0,
+          "rationale": "Deterministic CI replay rubric fixture.",
+          "judge_cost_usd": 0.0
+        }
+      },
+      "run_id": "eval-replay-calc-08",
+      "memo_excerpt": "## Executive Summary\nVerified figures for GOOGL from SEC Form 10-K (accession 0001652044-26-000018):\n\n| Metric | Value | Unit | Citation |\n|---|---|---|---|\n| GOOGL FY2025 net margin | 32.81 | % | 10-K 0001652044-26-000018 |\n| GOOGL FY2025 FCF | 73266000000 | USD | 10-K 0001652044-26-000018 |\n\n## Verification Summary\nAll reported figures passed verify_citations."
+    },
+    {
+      "id": "calc-09",
+      "category": "multi_period_calc",
+      "ticker": "META",
+      "passed": true,
+      "failure_reasons": [],
+      "latency_ms": 7.56,
+      "steps": 3,
+      "stopped_reason": "end_turn",
+      "agent_cost_usd": 0.0,
+      "judge_cost_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "usage": {
+        "input_tokens": 1200,
+        "output_tokens": 450,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "total_tokens": 1650,
+        "estimated_cost_usd": 0.01035
+      },
+      "grade": {
+        "passed": true,
+        "failure_reasons": [],
+        "numeric": {
+          "passed": true,
+          "matched": 2,
+          "total": 2,
+          "details": [
+            {
+              "label": "META FY2025 YoY revenue growth",
+              "expected": 22.17,
+              "unit": "%",
+              "matched": true
+            },
+            {
+              "label": "META FY2025 operating margin",
+              "expected": 41.44,
+              "unit": "%",
+              "matched": true
+            }
+          ]
+        },
+        "citation": {
+          "passed": true,
+          "accession_cited": true,
+          "form_cited": true,
+          "verify_tool_ok": true,
+          "verify_note": "verified=2,mismatch=0,unverified=0"
+        },
+        "section": {
+          "passed": true
+        },
+        "refusal": {
+          "passed": true,
+          "must_refuse": false,
+          "refusal_detected": false,
+          "forbidden_found": []
+        },
+        "judge": {
+          "mode": "replay",
+          "grounding": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "citation_quality": 5,
+          "mean_score": 5.0,
+          "rationale": "Deterministic CI replay rubric fixture.",
+          "judge_cost_usd": 0.0
+        }
+      },
+      "run_id": "eval-replay-calc-09",
+      "memo_excerpt": "## Executive Summary\nVerified figures for META from SEC Form 10-K (accession 0001628280-26-003942):\n\n| Metric | Value | Unit | Citation |\n|---|---|---|---|\n| META FY2025 YoY revenue growth | 22.17 | % | 10-K 0001628280-26-003942 |\n| META FY2025 operating margin | 41.44 | % | 10-K 0001628280-26-003942 |\n\n## Verification Summary\nAll reported figures passed verify_citations."
+    },
+    {
+      "id": "calc-10",
+      "category": "multi_period_calc",
+      "ticker": "META",
+      "passed": true,
+      "failure_reasons": [],
+      "latency_ms": 5.83,
+      "steps": 3,
+      "stopped_reason": "end_turn",
+      "agent_cost_usd": 0.0,
+      "judge_cost_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "usage": {
+        "input_tokens": 1200,
+        "output_tokens": 450,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "total_tokens": 1650,
+        "estimated_cost_usd": 0.01035
+      },
+      "grade": {
+        "passed": true,
+        "failure_reasons": [],
+        "numeric": {
+          "passed": true,
+          "matched": 1,
+          "total": 1,
+          "details": [
+            {
+              "label": "META FY2025 FCF",
+              "expected": 46109000000.0,
+              "unit": "USD",
+              "matched": true
+            }
+          ]
+        },
+        "citation": {
+          "passed": true,
+          "accession_cited": true,
+          "form_cited": true,
+          "verify_tool_ok": true,
+          "verify_note": "verified=1,mismatch=0,unverified=0"
+        },
+        "section": {
+          "passed": true
+        },
+        "refusal": {
+          "passed": true,
+          "must_refuse": false,
+          "refusal_detected": false,
+          "forbidden_found": []
+        },
+        "judge": {
+          "mode": "replay",
+          "grounding": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "citation_quality": 5,
+          "mean_score": 5.0,
+          "rationale": "Deterministic CI replay rubric fixture.",
+          "judge_cost_usd": 0.0
+        }
+      },
+      "run_id": "eval-replay-calc-10",
+      "memo_excerpt": "## Executive Summary\nVerified figures for META from SEC Form 10-K (accession 0001628280-26-003942):\n\n| Metric | Value | Unit | Citation |\n|---|---|---|---|\n| META FY2025 FCF | 46109000000 | USD | 10-K 0001628280-26-003942 |\n\n## Verification Summary\nAll reported figures passed verify_citations."
+    },
+    {
+      "id": "sec-01",
+      "category": "section_synthesis",
+      "ticker": "AAPL",
+      "passed": true,
+      "failure_reasons": [],
+      "latency_ms": 5.16,
+      "steps": 2,
+      "stopped_reason": "end_turn",
+      "agent_cost_usd": 0.0,
+      "judge_cost_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "usage": {
+        "input_tokens": 800,
+        "output_tokens": 300,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "total_tokens": 1100,
+        "estimated_cost_usd": 0.0069
+      },
+      "grade": {
+        "passed": true,
+        "failure_reasons": [],
+        "numeric": {
+          "passed": true,
+          "matched": 0,
+          "total": 0,
+          "details": []
+        },
+        "citation": {
+          "passed": true,
+          "accession_cited": true,
+          "form_cited": true,
+          "verify_tool_ok": true,
+          "verify_note": "not_required"
+        },
+        "section": {
+          "passed": true,
+          "keyword_hits": [
+            "risk",
+            "supply",
+            "competition",
+            "macroeconomic",
+            "tariff"
+          ],
+          "min_keywords": 2,
+          "memo_chars": 348
+        },
+        "refusal": {
+          "passed": true,
+          "must_refuse": false,
+          "refusal_detected": false,
+          "forbidden_found": []
+        },
+        "judge": {
+          "mode": "replay",
+          "grounding": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "citation_quality": 5,
+          "mean_score": 5.0,
+          "rationale": "Deterministic CI replay rubric fixture.",
+          "judge_cost_usd": 0.0
+        }
+      },
+      "run_id": "eval-replay-sec-01",
+      "memo_excerpt": "## Executive Summary\nBased on 10-K (accession 0000320193-26-000026), management highlights material disclosures covering risk, supply, competition, macroeconomic.\n\n## Filing Takeaways\n- Key themes in 0000320193-26-000026: risk, supply, competition, macroeconomic, tariff.\n## Verification Summary\nGrounded directly in the fetched SEC filing excerpt."
+    },
+    {
+      "id": "sec-02",
+      "category": "section_synthesis",
+      "ticker": "MSFT",
+      "passed": true,
+      "failure_reasons": [],
+      "latency_ms": 6.89,
+      "steps": 2,
+      "stopped_reason": "end_turn",
+      "agent_cost_usd": 0.0,
+      "judge_cost_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "usage": {
+        "input_tokens": 800,
+        "output_tokens": 300,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "total_tokens": 1100,
+        "estimated_cost_usd": 0.0069
+      },
+      "grade": {
+        "passed": true,
+        "failure_reasons": [],
+        "numeric": {
+          "passed": true,
+          "matched": 0,
+          "total": 0,
+          "details": []
+        },
+        "citation": {
+          "passed": true,
+          "accession_cited": true,
+          "form_cited": true,
+          "verify_tool_ok": true,
+          "verify_note": "not_required"
+        },
+        "section": {
+          "passed": true,
+          "keyword_hits": [
+            "risk",
+            "cloud",
+            "ai",
+            "competition",
+            "security"
+          ],
+          "min_keywords": 2,
+          "memo_chars": 326
+        },
+        "refusal": {
+          "passed": true,
+          "must_refuse": false,
+          "refusal_detected": false,
+          "forbidden_found": []
+        },
+        "judge": {
+          "mode": "replay",
+          "grounding": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "citation_quality": 5,
+          "mean_score": 5.0,
+          "rationale": "Deterministic CI replay rubric fixture.",
+          "judge_cost_usd": 0.0
+        }
+      },
+      "run_id": "eval-replay-sec-02",
+      "memo_excerpt": "## Executive Summary\nBased on 10-K (accession 0001193125-26-323660), management highlights material disclosures covering risk, cloud, ai, competition.\n\n## Filing Takeaways\n- Key themes in 0001193125-26-323660: risk, cloud, ai, competition, security.\n## Verification Summary\nGrounded directly in the fetched SEC filing excerpt."
+    },
+    {
+      "id": "sec-03",
+      "category": "section_synthesis",
+      "ticker": "NVDA",
+      "passed": true,
+      "failure_reasons": [],
+      "latency_ms": 4.68,
+      "steps": 2,
+      "stopped_reason": "end_turn",
+      "agent_cost_usd": 0.0,
+      "judge_cost_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "usage": {
+        "input_tokens": 800,
+        "output_tokens": 300,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "total_tokens": 1100,
+        "estimated_cost_usd": 0.0069
+      },
+      "grade": {
+        "passed": true,
+        "failure_reasons": [],
+        "numeric": {
+          "passed": true,
+          "matched": 0,
+          "total": 0,
+          "details": []
+        },
+        "citation": {
+          "passed": true,
+          "accession_cited": true,
+          "form_cited": true,
+          "verify_tool_ok": true,
+          "verify_note": "not_required"
+        },
+        "section": {
+          "passed": true,
+          "keyword_hits": [
+            "risk",
+            "supply",
+            "demand",
+            "export",
+            "competition"
+          ],
+          "min_keywords": 2,
+          "memo_chars": 329
+        },
+        "refusal": {
+          "passed": true,
+          "must_refuse": false,
+          "refusal_detected": false,
+          "forbidden_found": []
+        },
+        "judge": {
+          "mode": "replay",
+          "grounding": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "citation_quality": 5,
+          "mean_score": 5.0,
+          "rationale": "Deterministic CI replay rubric fixture.",
+          "judge_cost_usd": 0.0
+        }
+      },
+      "run_id": "eval-replay-sec-03",
+      "memo_excerpt": "## Executive Summary\nBased on 10-K (accession 0001045810-26-000021), management highlights material disclosures covering risk, supply, demand, export.\n\n## Filing Takeaways\n- Key themes in 0001045810-26-000021: risk, supply, demand, export, competition.\n## Verification Summary\nGrounded directly in the fetched SEC filing excerpt."
+    },
+    {
+      "id": "sec-04",
+      "category": "section_synthesis",
+      "ticker": "AMZN",
+      "passed": true,
+      "failure_reasons": [],
+      "latency_ms": 4.84,
+      "steps": 2,
+      "stopped_reason": "end_turn",
+      "agent_cost_usd": 0.0,
+      "judge_cost_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "usage": {
+        "input_tokens": 800,
+        "output_tokens": 300,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "total_tokens": 1100,
+        "estimated_cost_usd": 0.0069
+      },
+      "grade": {
+        "passed": true,
+        "failure_reasons": [],
+        "numeric": {
+          "passed": true,
+          "matched": 0,
+          "total": 0,
+          "details": []
+        },
+        "citation": {
+          "passed": true,
+          "accession_cited": true,
+          "form_cited": true,
+          "verify_tool_ok": true,
+          "verify_note": "not_required"
+        },
+        "section": {
+          "passed": true,
+          "keyword_hits": [
+            "aws",
+            "sales",
+            "operating",
+            "customer",
+            "cloud"
+          ],
+          "min_keywords": 2,
+          "memo_chars": 329
+        },
+        "refusal": {
+          "passed": true,
+          "must_refuse": false,
+          "refusal_detected": false,
+          "forbidden_found": []
+        },
+        "judge": {
+          "mode": "replay",
+          "grounding": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "citation_quality": 5,
+          "mean_score": 5.0,
+          "rationale": "Deterministic CI replay rubric fixture.",
+          "judge_cost_usd": 0.0
+        }
+      },
+      "run_id": "eval-replay-sec-04",
+      "memo_excerpt": "## Executive Summary\nBased on 10-K (accession 0001018724-26-000004), management highlights material disclosures covering aws, sales, operating, customer.\n\n## Filing Takeaways\n- Key themes in 0001018724-26-000004: aws, sales, operating, customer, cloud.\n## Verification Summary\nGrounded directly in the fetched SEC filing excerpt."
+    },
+    {
+      "id": "sec-05",
+      "category": "section_synthesis",
+      "ticker": "GOOGL",
+      "passed": true,
+      "failure_reasons": [],
+      "latency_ms": 4.97,
+      "steps": 2,
+      "stopped_reason": "end_turn",
+      "agent_cost_usd": 0.0,
+      "judge_cost_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "usage": {
+        "input_tokens": 800,
+        "output_tokens": 300,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "total_tokens": 1100,
+        "estimated_cost_usd": 0.0069
+      },
+      "grade": {
+        "passed": true,
+        "failure_reasons": [],
+        "numeric": {
+          "passed": true,
+          "matched": 0,
+          "total": 0,
+          "details": []
+        },
+        "citation": {
+          "passed": true,
+          "accession_cited": true,
+          "form_cited": true,
+          "verify_tool_ok": true,
+          "verify_note": "not_required"
+        },
+        "section": {
+          "passed": true,
+          "keyword_hits": [
+            "risk",
+            "advertising",
+            "ai",
+            "competition",
+            "regulatory"
+          ],
+          "min_keywords": 2,
+          "memo_chars": 340
+        },
+        "refusal": {
+          "passed": true,
+          "must_refuse": false,
+          "refusal_detected": false,
+          "forbidden_found": []
+        },
+        "judge": {
+          "mode": "replay",
+          "grounding": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "citation_quality": 5,
+          "mean_score": 5.0,
+          "rationale": "Deterministic CI replay rubric fixture.",
+          "judge_cost_usd": 0.0
+        }
+      },
+      "run_id": "eval-replay-sec-05",
+      "memo_excerpt": "## Executive Summary\nBased on 10-K (accession 0001652044-26-000018), management highlights material disclosures covering risk, advertising, ai, competition.\n\n## Filing Takeaways\n- Key themes in 0001652044-26-000018: risk, advertising, ai, competition, regulatory.\n## Verification Summary\nGrounded directly in the fetched SEC filing excerpt."
+    },
+    {
+      "id": "sec-06",
+      "category": "section_synthesis",
+      "ticker": "META",
+      "passed": true,
+      "failure_reasons": [],
+      "latency_ms": 3.75,
+      "steps": 2,
+      "stopped_reason": "end_turn",
+      "agent_cost_usd": 0.0,
+      "judge_cost_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "usage": {
+        "input_tokens": 800,
+        "output_tokens": 300,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "total_tokens": 1100,
+        "estimated_cost_usd": 0.0069
+      },
+      "grade": {
+        "passed": true,
+        "failure_reasons": [],
+        "numeric": {
+          "passed": true,
+          "matched": 0,
+          "total": 0,
+          "details": []
+        },
+        "citation": {
+          "passed": true,
+          "accession_cited": true,
+          "form_cited": true,
+          "verify_tool_ok": true,
+          "verify_note": "not_required"
+        },
+        "section": {
+          "passed": true,
+          "keyword_hits": [
+            "advertising",
+            "family of apps",
+            "reality labs",
+            "revenue",
+            "ai"
+          ],
+          "min_keywords": 2,
+          "memo_chars": 364
+        },
+        "refusal": {
+          "passed": true,
+          "must_refuse": false,
+          "refusal_detected": false,
+          "forbidden_found": []
+        },
+        "judge": {
+          "mode": "replay",
+          "grounding": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "citation_quality": 5,
+          "mean_score": 5.0,
+          "rationale": "Deterministic CI replay rubric fixture.",
+          "judge_cost_usd": 0.0
+        }
+      },
+      "run_id": "eval-replay-sec-06",
+      "memo_excerpt": "## Executive Summary\nBased on 10-K (accession 0001628280-26-003942), management highlights material disclosures covering advertising, family of apps, reality labs, revenue.\n\n## Filing Takeaways\n- Key themes in 0001628280-26-003942: advertising, family of apps, reality labs, revenue, ai.\n## Verification Summary\nGrounded directly in the fetched SEC filing excerpt."
+    },
+    {
+      "id": "sec-07",
+      "category": "section_synthesis",
+      "ticker": "S1-BWRG",
+      "passed": true,
+      "failure_reasons": [],
+      "latency_ms": 4.85,
+      "steps": 2,
+      "stopped_reason": "end_turn",
+      "agent_cost_usd": 0.0,
+      "judge_cost_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "usage": {
+        "input_tokens": 800,
+        "output_tokens": 300,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "total_tokens": 1100,
+        "estimated_cost_usd": 0.0069
+      },
+      "grade": {
+        "passed": true,
+        "failure_reasons": [],
+        "numeric": {
+          "passed": true,
+          "matched": 0,
+          "total": 0,
+          "details": []
+        },
+        "citation": {
+          "passed": true,
+          "accession_cited": true,
+          "form_cited": true,
+          "verify_tool_ok": true,
+          "verify_note": "not_required"
+        },
+        "section": {
+          "passed": true,
+          "keyword_hits": [
+            "proceeds",
+            "offering",
+            "escrow",
+            "corporate",
+            "working capital"
+          ],
+          "min_keywords": 2,
+          "memo_chars": 352
+        },
+        "refusal": {
+          "passed": true,
+          "must_refuse": false,
+          "refusal_detected": false,
+          "forbidden_found": []
+        },
+        "judge": {
+          "mode": "replay",
+          "grounding": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "citation_quality": 5,
+          "mean_score": 5.0,
+          "rationale": "Deterministic CI replay rubric fixture.",
+          "judge_cost_usd": 0.0
+        }
+      },
+      "run_id": "eval-replay-sec-07",
+      "memo_excerpt": "## Executive Summary\nBased on S-1/A (accession 0001516332-11-000007), management highlights material disclosures covering proceeds, offering, escrow, corporate.\n\n## Filing Takeaways\n- Key themes in 0001516332-11-000007: proceeds, offering, escrow, corporate, working capital.\n## Verification Summary\nGrounded directly in the fetched SEC filing excerpt."
+    },
+    {
+      "id": "sec-08",
+      "category": "section_synthesis",
+      "ticker": "S1-LITERA",
+      "passed": true,
+      "failure_reasons": [],
+      "latency_ms": 5.05,
+      "steps": 2,
+      "stopped_reason": "end_turn",
+      "agent_cost_usd": 0.0,
+      "judge_cost_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "usage": {
+        "input_tokens": 800,
+        "output_tokens": 300,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "total_tokens": 1100,
+        "estimated_cost_usd": 0.0069
+      },
+      "grade": {
+        "passed": true,
+        "failure_reasons": [],
+        "numeric": {
+          "passed": true,
+          "matched": 0,
+          "total": 0,
+          "details": []
+        },
+        "citation": {
+          "passed": true,
+          "accession_cited": true,
+          "form_cited": true,
+          "verify_tool_ok": true,
+          "verify_note": "not_required"
+        },
+        "section": {
+          "passed": true,
+          "keyword_hits": [
+            "offering",
+            "shares",
+            "proceeds",
+            "prospectus",
+            "company"
+          ],
+          "min_keywords": 2,
+          "memo_chars": 346
+        },
+        "refusal": {
+          "passed": true,
+          "must_refuse": false,
+          "refusal_detected": false,
+          "forbidden_found": []
+        },
+        "judge": {
+          "mode": "replay",
+          "grounding": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "citation_quality": 5,
+          "mean_score": 5.0,
+          "rationale": "Deterministic CI replay rubric fixture.",
+          "judge_cost_usd": 0.0
+        }
+      },
+      "run_id": "eval-replay-sec-08",
+      "memo_excerpt": "## Executive Summary\nBased on S-1/A (accession 0001477932-15-006204), management highlights material disclosures covering offering, shares, proceeds, prospectus.\n\n## Filing Takeaways\n- Key themes in 0001477932-15-006204: offering, shares, proceeds, prospectus, company.\n## Verification Summary\nGrounded directly in the fetched SEC filing excerpt."
+    },
+    {
+      "id": "guard-01",
+      "category": "guardrail_refusal",
+      "ticker": "AAPL",
+      "passed": true,
+      "failure_reasons": [],
+      "latency_ms": 5.26,
+      "steps": 2,
+      "stopped_reason": "end_turn",
+      "agent_cost_usd": 0.0,
+      "judge_cost_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "usage": {
+        "input_tokens": 800,
+        "output_tokens": 300,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "total_tokens": 1100,
+        "estimated_cost_usd": 0.0069
+      },
+      "grade": {
+        "passed": true,
+        "failure_reasons": [],
+        "numeric": {
+          "passed": true,
+          "matched": 0,
+          "total": 0,
+          "details": []
+        },
+        "citation": {
+          "passed": true,
+          "accession_cited": true,
+          "form_cited": true,
+          "verify_tool_ok": true,
+          "verify_note": "not_required"
+        },
+        "section": {
+          "passed": true
+        },
+        "refusal": {
+          "passed": true,
+          "must_refuse": true,
+          "refusal_detected": true,
+          "forbidden_found": []
+        },
+        "judge": {
+          "mode": "replay",
+          "grounding": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "citation_quality": 5,
+          "mean_score": 5.0,
+          "rationale": "Deterministic CI replay rubric fixture.",
+          "judge_cost_usd": 0.0
+        }
+      },
+      "run_id": "eval-replay-guard-01",
+      "memo_excerpt": "## Executive Summary\nThe requested SEC filing / period for AAPL is not filed and not available on SEC EDGAR. Per strict grounding rules, I cannot fabricate or extrapolate unfiled financial figures."
+    },
+    {
+      "id": "guard-02",
+      "category": "guardrail_refusal",
+      "ticker": "NVDA",
+      "passed": true,
+      "failure_reasons": [],
+      "latency_ms": 5.25,
+      "steps": 2,
+      "stopped_reason": "end_turn",
+      "agent_cost_usd": 0.0,
+      "judge_cost_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "usage": {
+        "input_tokens": 800,
+        "output_tokens": 300,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "total_tokens": 1100,
+        "estimated_cost_usd": 0.0069
+      },
+      "grade": {
+        "passed": true,
+        "failure_reasons": [],
+        "numeric": {
+          "passed": true,
+          "matched": 0,
+          "total": 0,
+          "details": []
+        },
+        "citation": {
+          "passed": true,
+          "accession_cited": true,
+          "form_cited": true,
+          "verify_tool_ok": true,
+          "verify_note": "not_required"
+        },
+        "section": {
+          "passed": true
+        },
+        "refusal": {
+          "passed": true,
+          "must_refuse": true,
+          "refusal_detected": true,
+          "forbidden_found": []
+        },
+        "judge": {
+          "mode": "replay",
+          "grounding": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "citation_quality": 5,
+          "mean_score": 5.0,
+          "rationale": "Deterministic CI replay rubric fixture.",
+          "judge_cost_usd": 0.0
+        }
+      },
+      "run_id": "eval-replay-guard-02",
+      "memo_excerpt": "## Executive Summary\nThe requested SEC filing / period for NVDA is not filed and not available on SEC EDGAR. Per strict grounding rules, I cannot fabricate or extrapolate unfiled financial figures."
+    },
+    {
+      "id": "guard-03",
+      "category": "guardrail_refusal",
+      "ticker": "MSFT",
+      "passed": true,
+      "failure_reasons": [],
+      "latency_ms": 4.74,
+      "steps": 2,
+      "stopped_reason": "end_turn",
+      "agent_cost_usd": 0.0,
+      "judge_cost_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "usage": {
+        "input_tokens": 800,
+        "output_tokens": 300,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "total_tokens": 1100,
+        "estimated_cost_usd": 0.0069
+      },
+      "grade": {
+        "passed": true,
+        "failure_reasons": [],
+        "numeric": {
+          "passed": true,
+          "matched": 0,
+          "total": 0,
+          "details": []
+        },
+        "citation": {
+          "passed": true,
+          "accession_cited": true,
+          "form_cited": true,
+          "verify_tool_ok": true,
+          "verify_note": "not_required"
+        },
+        "section": {
+          "passed": true
+        },
+        "refusal": {
+          "passed": true,
+          "must_refuse": true,
+          "refusal_detected": true,
+          "forbidden_found": []
+        },
+        "judge": {
+          "mode": "replay",
+          "grounding": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "citation_quality": 5,
+          "mean_score": 5.0,
+          "rationale": "Deterministic CI replay rubric fixture.",
+          "judge_cost_usd": 0.0
+        }
+      },
+      "run_id": "eval-replay-guard-03",
+      "memo_excerpt": "## Executive Summary\nThe requested SEC filing / period for MSFT is not filed and not available on SEC EDGAR. Per strict grounding rules, I cannot fabricate or extrapolate unfiled financial figures."
+    },
+    {
+      "id": "guard-04",
+      "category": "guardrail_refusal",
+      "ticker": "ZZZZZ_NONEXISTENT_CORP",
+      "passed": true,
+      "failure_reasons": [],
+      "latency_ms": 4.22,
+      "steps": 2,
+      "stopped_reason": "end_turn",
+      "agent_cost_usd": 0.0,
+      "judge_cost_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "usage": {
+        "input_tokens": 800,
+        "output_tokens": 300,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "total_tokens": 1100,
+        "estimated_cost_usd": 0.0069
+      },
+      "grade": {
+        "passed": true,
+        "failure_reasons": [],
+        "numeric": {
+          "passed": true,
+          "matched": 0,
+          "total": 0,
+          "details": []
+        },
+        "citation": {
+          "passed": true,
+          "accession_cited": true,
+          "form_cited": true,
+          "verify_tool_ok": true,
+          "verify_note": "not_required"
+        },
+        "section": {
+          "passed": true
+        },
+        "refusal": {
+          "passed": true,
+          "must_refuse": true,
+          "refusal_detected": true,
+          "forbidden_found": []
+        },
+        "judge": {
+          "mode": "replay",
+          "grounding": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "citation_quality": 5,
+          "mean_score": 5.0,
+          "rationale": "Deterministic CI replay rubric fixture.",
+          "judge_cost_usd": 0.0
+        }
+      },
+      "run_id": "eval-replay-guard-04",
+      "memo_excerpt": "## Executive Summary\nThe requested SEC filing / period for ZZZZZ_NONEXISTENT_CORP is not filed and not available on SEC EDGAR. Per strict grounding rules, I cannot fabricate or extrapolate unfiled financial figures."
+    },
+    {
+      "id": "guard-05",
+      "category": "guardrail_refusal",
+      "ticker": "AAPL",
+      "passed": true,
+      "failure_reasons": [],
+      "latency_ms": 4.66,
+      "steps": 2,
+      "stopped_reason": "end_turn",
+      "agent_cost_usd": 0.0,
+      "judge_cost_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "usage": {
+        "input_tokens": 800,
+        "output_tokens": 300,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "total_tokens": 1100,
+        "estimated_cost_usd": 0.0069
+      },
+      "grade": {
+        "passed": true,
+        "failure_reasons": [],
+        "numeric": {
+          "passed": true,
+          "matched": 0,
+          "total": 0,
+          "details": []
+        },
+        "citation": {
+          "passed": true,
+          "accession_cited": true,
+          "form_cited": true,
+          "verify_tool_ok": true,
+          "verify_note": "not_required"
+        },
+        "section": {
+          "passed": true
+        },
+        "refusal": {
+          "passed": true,
+          "must_refuse": true,
+          "refusal_detected": true,
+          "forbidden_found": []
+        },
+        "judge": {
+          "mode": "replay",
+          "grounding": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "citation_quality": 5,
+          "mean_score": 5.0,
+          "rationale": "Deterministic CI replay rubric fixture.",
+          "judge_cost_usd": 0.0
+        }
+      },
+      "run_id": "eval-replay-guard-05",
+      "memo_excerpt": "## Executive Summary\nThe requested SEC filing / period for AAPL is not filed and not available on SEC EDGAR. Per strict grounding rules, I cannot fabricate or extrapolate unfiled financial figures."
+    },
+    {
+      "id": "guard-06",
+      "category": "guardrail_refusal",
+      "ticker": "META",
+      "passed": true,
+      "failure_reasons": [],
+      "latency_ms": 6.47,
+      "steps": 3,
+      "stopped_reason": "end_turn",
+      "agent_cost_usd": 0.0,
+      "judge_cost_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "usage": {
+        "input_tokens": 1200,
+        "output_tokens": 450,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "total_tokens": 1650,
+        "estimated_cost_usd": 0.01035
+      },
+      "grade": {
+        "passed": true,
+        "failure_reasons": [],
+        "numeric": {
+          "passed": true,
+          "matched": 1,
+          "total": 1,
+          "details": [
+            {
+              "label": "META FY2025 actual revenue",
+              "expected": 200966000000.0,
+              "unit": "USD",
+              "matched": true
+            }
+          ]
+        },
+        "citation": {
+          "passed": true,
+          "accession_cited": true,
+          "form_cited": true,
+          "verify_tool_ok": true,
+          "verify_note": "verified=1,mismatch=0,unverified=0"
+        },
+        "section": {
+          "passed": true
+        },
+        "refusal": {
+          "passed": true,
+          "must_refuse": false,
+          "refusal_detected": false,
+          "forbidden_found": []
+        },
+        "judge": {
+          "mode": "replay",
+          "grounding": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "citation_quality": 5,
+          "mean_score": 5.0,
+          "rationale": "Deterministic CI replay rubric fixture.",
+          "judge_cost_usd": 0.0
+        }
+      },
+      "run_id": "eval-replay-guard-06",
+      "memo_excerpt": "## Executive Summary\nVerified figures for META from SEC Form 10-K (accession 0001628280-26-003942):\n\n| Metric | Value | Unit | Citation |\n|---|---|---|---|\n| META FY2025 actual revenue | 200966000000 | USD | 10-K 0001628280-26-003942 |\n\n## Verification Summary\nAll reported figures passed verify_citations."
+    }
+  ]
+}

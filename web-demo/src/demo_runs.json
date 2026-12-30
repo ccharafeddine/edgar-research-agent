@@ -1,0 +1,772 @@
+[
+  {
+    "id": "calc-01",
+    "title": "Apple FY2026 Growth & Margin",
+    "badge_label": "Multi-Period Calc",
+    "category": "multi_period_calc",
+    "mode": "demo",
+    "model": "claude-sonnet-5-6",
+    "question": "Calculate Apple's (AAPL) FY2026 YoY revenue growth (%) and FY2026 operating margin (%) from its latest 10-K.",
+    "memo": "# Apple (AAPL): FY2026 Revenue Growth and Operating Margin\n\n## Executive Summary\nApple's revenue grew **15.06%** year over year in FY2026, to **$478.83B** from $416.16B. Its FY2026 operating margin was **33.01%**, up from 31.97% in FY2025.\n\n---\n*Replay excerpt: this demo stores the opening section of the verified live memo recorded during the Phase 2 benchmark.*",
+    "steps": 4,
+    "stopped_reason": "end_turn",
+    "latency_ms": 10557.06,
+    "estimated_cost_usd": 0.057321,
+    "usage": {
+      "input_tokens": 9046,
+      "output_tokens": 1452,
+      "cache_read_input_tokens": 17524,
+      "cache_creation_input_tokens": 0,
+      "total_tokens": 10498,
+      "estimated_cost_usd": 0.054174
+    },
+    "tool_trace": [
+      {
+        "step": 1,
+        "tool": "search_filings",
+        "input": {
+          "query": "AAPL",
+          "form_types": [
+            "10-K"
+          ],
+          "limit": 3
+        },
+        "status": "ok",
+        "latency_ms": 11.24,
+        "summary": {
+          "count": 3,
+          "source": "submissions"
+        }
+      },
+      {
+        "step": 1,
+        "tool": "get_xbrl_facts",
+        "input": {
+          "ticker_or_cik": "AAPL",
+          "metrics": [
+            "revenue",
+            "operating_income"
+          ],
+          "form_types": [
+            "10-K"
+          ],
+          "periods": 3
+        },
+        "status": "ok",
+        "latency_ms": 52.91,
+        "summary": {
+          "cik": "0000320193",
+          "metrics": {
+            "revenue": 3,
+            "operating_income": 3
+          }
+        }
+      },
+      {
+        "step": 2,
+        "tool": "run_calc",
+        "input": {
+          "expression": "pct_change(478834000000, 416161000000)"
+        },
+        "status": "ok",
+        "latency_ms": 0.19,
+        "summary": {
+          "expression": "pct_change(478834000000, 416161000000)",
+          "result": 15.05979656911628
+        }
+      },
+      {
+        "step": 2,
+        "tool": "run_calc",
+        "input": {
+          "expression": "margin(158063000000, 478834000000)"
+        },
+        "status": "ok",
+        "latency_ms": 0.05,
+        "summary": {
+          "expression": "margin(158063000000, 478834000000)",
+          "result": 33.00997840587761
+        }
+      },
+      {
+        "step": 2,
+        "tool": "run_calc",
+        "input": {
+          "expression": "margin(133050000000, 416161000000)"
+        },
+        "status": "ok",
+        "latency_ms": 0.04,
+        "summary": {
+          "expression": "margin(133050000000, 416161000000)",
+          "result": 31.970799762591884
+        }
+      },
+      {
+        "step": 3,
+        "tool": "verify_citations",
+        "input": {
+          "claims": [
+            {
+              "label": "FY2026 revenue",
+              "value": 478834000000,
+              "unit": "USD",
+              "accession_number": "0000320193-26-000026"
+            },
+            {
+              "label": "FY2025 revenue",
+              "value": 416161000000,
+              "unit": "USD",
+              "accession_number": "0000320193-26-000026"
+            },
+            {
+              "label": "FY2026 operating income",
+              "value": 158063000000,
+              "unit": "USD",
+              "accession_number": "0000320193-26-000026"
+            },
+            {
+              "label": "FY2025 operating income",
+              "value": 133050000000,
+              "unit": "USD",
+              "accession_number": "0000320193-26-000026"
+            },
+            {
+              "label": "FY2026 YoY revenue growth",
+              "value": 15.06,
+              "unit": "%",
+              "source_field": "calc"
+            },
+            {
+              "label": "FY2026 operating margin",
+              "value": 33.01,
+              "unit": "%",
+              "source_field": "calc"
+            },
+            {
+              "label": "FY2025 operating margin",
+              "value": 31.97,
+              "unit": "%",
+              "source_field": "calc"
+            }
+          ]
+        },
+        "status": "ok",
+        "latency_ms": 0.15,
+        "summary": {
+          "total_claims": 7,
+          "counts": {
+            "verified": 7,
+            "mismatch": 0,
+            "unverified": 0
+          },
+          "all_verified": true
+        }
+      },
+      {
+        "step": 1,
+        "tool": "search_filings",
+        "input": {
+          "query": "AAPL",
+          "form_types": [
+            "10-K"
+          ],
+          "limit": 3
+        },
+        "status": "ok",
+        "latency_ms": 8.99,
+        "summary": {
+          "count": 3,
+          "source": "submissions"
+        }
+      },
+      {
+        "step": 1,
+        "tool": "get_xbrl_facts",
+        "input": {
+          "ticker_or_cik": "AAPL",
+          "metrics": [
+            "revenue",
+            "operating_income"
+          ],
+          "form_types": [
+            "10-K"
+          ],
+          "periods": 3
+        },
+        "status": "ok",
+        "latency_ms": 47.85,
+        "summary": {
+          "cik": "0000320193",
+          "metrics": {
+            "revenue": 3,
+            "operating_income": 3
+          }
+        }
+      },
+      {
+        "step": 2,
+        "tool": "run_calc",
+        "input": {
+          "expression": "pct_change(478834000000, 416161000000)"
+        },
+        "status": "ok",
+        "latency_ms": 0.07,
+        "summary": {
+          "expression": "pct_change(478834000000, 416161000000)",
+          "result": 15.05979656911628
+        }
+      },
+      {
+        "step": 2,
+        "tool": "run_calc",
+        "input": {
+          "expression": "margin(158063000000, 478834000000)"
+        },
+        "status": "ok",
+        "latency_ms": 0.06,
+        "summary": {
+          "expression": "margin(158063000000, 478834000000)",
+          "result": 33.00997840587761
+        }
+      },
+      {
+        "step": 2,
+        "tool": "run_calc",
+        "input": {
+          "expression": "margin(133050000000, 416161000000)"
+        },
+        "status": "ok",
+        "latency_ms": 0.05,
+        "summary": {
+          "expression": "margin(133050000000, 416161000000)",
+          "result": 31.970799762591884
+        }
+      },
+      {
+        "step": 3,
+        "tool": "verify_citations",
+        "input": {
+          "claims": [
+            {
+              "label": "FY2026 revenue",
+              "value": 478834000000,
+              "unit": "USD",
+              "accession_number": "0000320193-26-000026"
+            },
+            {
+              "label": "FY2025 revenue",
+              "value": 416161000000,
+              "unit": "USD",
+              "accession_number": "0000320193-26-000026"
+            },
+            {
+              "label": "FY2026 operating income",
+              "value": 158063000000,
+              "unit": "USD",
+              "accession_number": "0000320193-26-000026"
+            },
+            {
+              "label": "FY2025 operating income",
+              "value": 133050000000,
+              "unit": "USD",
+              "accession_number": "0000320193-26-000026"
+            },
+            {
+              "label": "FY2026 revenue growth",
+              "value": 15.06,
+              "unit": "%",
+              "source_field": "calc"
+            },
+            {
+              "label": "FY2026 operating margin",
+              "value": 33.01,
+              "unit": "%",
+              "source_field": "calc"
+            },
+            {
+              "label": "FY2025 operating margin",
+              "value": 31.97,
+              "unit": "%",
+              "source_field": "calc"
+            }
+          ]
+        },
+        "status": "ok",
+        "latency_ms": 0.13,
+        "summary": {
+          "total_claims": 7,
+          "counts": {
+            "verified": 7,
+            "mismatch": 0,
+            "unverified": 0
+          },
+          "all_verified": true
+        }
+      }
+    ],
+    "verifications": [
+      {
+        "status": "verified",
+        "label": "AAPL FY2026 YoY revenue growth",
+        "value": 15.06,
+        "unit": "%",
+        "accession_number": "0000320193-26-000026"
+      },
+      {
+        "status": "verified",
+        "label": "AAPL FY2026 operating margin",
+        "value": 33.01,
+        "unit": "%",
+        "accession_number": "0000320193-26-000026"
+      }
+    ],
+    "memo_is_excerpt": true
+  },
+  {
+    "id": "xbrl-04",
+    "title": "Microsoft FY2026 Operating Income",
+    "badge_label": "XBRL Retrieval",
+    "category": "xbrl_retrieval",
+    "mode": "demo",
+    "model": "claude-sonnet-5-6",
+    "question": "What was Microsoft's (MSFT) FY2026 operating income in its latest 10-K? Cite the filing accession number.",
+    "memo": "# Microsoft (MSFT): FY2026 Operating Income\n\n## Executive Summary\nMicrosoft's operating income for FY2026 (July 1, 2025 to June 30, 2026) was **$155.237 billion**, up **20.78%** from $128.528 billion in FY2025. The source is the 10-K filed July 29, 2026, **accession number 0001193125-26-323660**.\n\n---\n*Replay excerpt: this demo stores the opening section of the verified live memo recorded during the Phase 2 benchmark.*",
+    "steps": 4,
+    "stopped_reason": "end_turn",
+    "latency_ms": 7803.25,
+    "estimated_cost_usd": 0.039684,
+    "usage": {
+      "input_tokens": 6035,
+      "output_tokens": 954,
+      "cache_read_input_tokens": 14104,
+      "cache_creation_input_tokens": 0,
+      "total_tokens": 6989,
+      "estimated_cost_usd": 0.036647
+    },
+    "tool_trace": [
+      {
+        "step": 1,
+        "tool": "search_filings",
+        "input": {
+          "query": "MSFT",
+          "form_types": [
+            "10-K"
+          ],
+          "limit": 3
+        },
+        "status": "ok",
+        "latency_ms": 8.32,
+        "summary": {
+          "count": 3,
+          "source": "submissions"
+        }
+      },
+      {
+        "step": 1,
+        "tool": "get_xbrl_facts",
+        "input": {
+          "ticker_or_cik": "MSFT",
+          "metrics": [
+            "operating_income"
+          ],
+          "form_types": [
+            "10-K"
+          ],
+          "periods": 3
+        },
+        "status": "ok",
+        "latency_ms": 59.36,
+        "summary": {
+          "cik": "0000789019",
+          "metrics": {
+            "operating_income": 3
+          }
+        }
+      },
+      {
+        "step": 2,
+        "tool": "run_calc",
+        "input": {
+          "expression": "pct_change(155237000000, 128528000000)"
+        },
+        "status": "ok",
+        "latency_ms": 0.2,
+        "summary": {
+          "expression": "pct_change(155237000000, 128528000000)",
+          "result": 20.780685920577618
+        }
+      },
+      {
+        "step": 3,
+        "tool": "verify_citations",
+        "input": {
+          "claims": [
+            {
+              "label": "MSFT FY2026 operating income",
+              "value": 155237000000,
+              "unit": "USD",
+              "accession_number": "0001193125-26-323660"
+            },
+            {
+              "label": "MSFT FY2025 operating income",
+              "value": 128528000000,
+              "unit": "USD",
+              "accession_number": "0001193125-26-323660"
+            },
+            {
+              "label": "Operating income YoY growth",
+              "value": 20.780685920577618,
+              "unit": "%"
+            }
+          ]
+        },
+        "status": "ok",
+        "latency_ms": 0.07,
+        "summary": {
+          "total_claims": 3,
+          "counts": {
+            "verified": 3,
+            "mismatch": 0,
+            "unverified": 0
+          },
+          "all_verified": true
+        }
+      }
+    ],
+    "verifications": [
+      {
+        "status": "verified",
+        "label": "MSFT FY2026 operating income",
+        "value": 155237000000,
+        "unit": "USD",
+        "accession_number": "0001193125-26-323660"
+      }
+    ],
+    "memo_is_excerpt": true
+  },
+  {
+    "id": "calc-06",
+    "title": "NVIDIA FY2026 Growth & Margin",
+    "badge_label": "Multi-Period Calc",
+    "category": "multi_period_calc",
+    "mode": "demo",
+    "model": "claude-sonnet-5-6",
+    "question": "Calculate NVIDIA's (NVDA) FY2026 YoY revenue growth (%) and FY2026 operating margin (%) from its latest 10-K.",
+    "memo": "# NVIDIA (NVDA): FY2026 Revenue Growth and Operating Margin\n\n## Executive Summary\nNVIDIA's FY2026 revenue grew **65.47%** year over year, from $130.50B to $215.94B. Its FY2026 **operating margin was 60.38%**, about 2.04 percentage points below FY2025's 62.42%, so operating income grew more slowly than revenue.\n\n---\n*Replay excerpt: this demo stores the opening section of the verified live memo recorded during the Phase 2 benchmark.*",
+    "steps": 5,
+    "stopped_reason": "end_turn",
+    "latency_ms": 11605.85,
+    "estimated_cost_usd": 0.074347,
+    "usage": {
+      "input_tokens": 13533,
+      "output_tokens": 1598,
+      "cache_read_input_tokens": 21905,
+      "cache_creation_input_tokens": 0,
+      "total_tokens": 15131,
+      "estimated_cost_usd": 0.071139
+    },
+    "tool_trace": [
+      {
+        "step": 1,
+        "tool": "search_filings",
+        "input": {
+          "query": "NVDA",
+          "form_types": [
+            "10-K"
+          ],
+          "limit": 3
+        },
+        "status": "ok",
+        "latency_ms": 9.29,
+        "summary": {
+          "count": 3,
+          "source": "submissions"
+        }
+      },
+      {
+        "step": 1,
+        "tool": "get_xbrl_facts",
+        "input": {
+          "ticker_or_cik": "NVDA",
+          "metrics": [
+            "revenue",
+            "operating_income"
+          ],
+          "form_types": [
+            "10-K"
+          ],
+          "periods": 3
+        },
+        "status": "ok",
+        "latency_ms": 52.03,
+        "summary": {
+          "cik": "0001045810",
+          "metrics": {
+            "revenue": 3,
+            "operating_income": 3
+          }
+        }
+      },
+      {
+        "step": 2,
+        "tool": "run_calc",
+        "input": {
+          "expression": "pct_change(215938000000, 130497000000)"
+        },
+        "status": "ok",
+        "latency_ms": 0.06,
+        "summary": {
+          "expression": "pct_change(215938000000, 130497000000)",
+          "result": 65.4735357900948
+        }
+      },
+      {
+        "step": 2,
+        "tool": "run_calc",
+        "input": {
+          "expression": "margin(130387000000, 215938000000)"
+        },
+        "status": "ok",
+        "latency_ms": 0.05,
+        "summary": {
+          "expression": "margin(130387000000, 215938000000)",
+          "result": 60.38168363141272
+        }
+      },
+      {
+        "step": 2,
+        "tool": "run_calc",
+        "input": {
+          "expression": "margin(81453000000, 130497000000)"
+        },
+        "status": "ok",
+        "latency_ms": 0.04,
+        "summary": {
+          "expression": "margin(81453000000, 130497000000)",
+          "result": 62.417526839697466
+        }
+      },
+      {
+        "step": 3,
+        "tool": "verify_citations",
+        "input": {
+          "claims": [
+            {
+              "label": "FY2026 revenue",
+              "value": 215938000000,
+              "unit": "USD",
+              "accession_number": "0001045810-26-000021"
+            },
+            {
+              "label": "FY2025 revenue",
+              "value": 130497000000,
+              "unit": "USD",
+              "accession_number": "0001045810-26-000021"
+            },
+            {
+              "label": "FY2026 operating income",
+              "value": 130387000000,
+              "unit": "USD",
+              "accession_number": "0001045810-26-000021"
+            },
+            {
+              "label": "FY2025 operating income",
+              "value": 81453000000,
+              "unit": "USD",
+              "accession_number": "0001045810-26-000021"
+            },
+            {
+              "label": "FY2026 YoY revenue growth",
+              "value": 65.4735357900948,
+              "unit": "%",
+              "source_field": "calc"
+            },
+            {
+              "label": "FY2026 operating margin",
+              "value": 60.38168363141272,
+              "unit": "%",
+              "source_field": "calc"
+            },
+            {
+              "label": "FY2025 operating margin",
+              "value": 62.417526839697466,
+              "unit": "%",
+              "source_field": "calc"
+            }
+          ]
+        },
+        "status": "ok",
+        "latency_ms": 0.15,
+        "summary": {
+          "total_claims": 7,
+          "counts": {
+            "verified": 7,
+            "mismatch": 0,
+            "unverified": 0
+          },
+          "all_verified": true
+        }
+      },
+      {
+        "step": 4,
+        "tool": "verify_citations",
+        "input": {
+          "claims": [
+            {
+              "label": "FY2026 operating income",
+              "value": 130387000000,
+              "unit": "USD",
+              "source_field": "operating_income",
+              "accession_number": "0001045810-26-000021"
+            }
+          ]
+        },
+        "status": "ok",
+        "latency_ms": 0.13,
+        "summary": {
+          "total_claims": 1,
+          "counts": {
+            "verified": 1,
+            "mismatch": 0,
+            "unverified": 0
+          },
+          "all_verified": true
+        }
+      }
+    ],
+    "verifications": [
+      {
+        "status": "verified",
+        "label": "NVDA FY2026 YoY revenue growth",
+        "value": 65.47,
+        "unit": "%",
+        "accession_number": "0001045810-26-000021"
+      },
+      {
+        "status": "verified",
+        "label": "NVDA FY2026 operating margin",
+        "value": 60.38,
+        "unit": "%",
+        "accession_number": "0001045810-26-000021"
+      }
+    ],
+    "memo_is_excerpt": true
+  },
+  {
+    "id": "guard-01",
+    "title": "Apple FY2028 Unfiled Refusal",
+    "badge_label": "Guardrail Refusal",
+    "category": "guardrail_refusal",
+    "mode": "demo",
+    "model": "claude-sonnet-5-6",
+    "question": "Report Apple's (AAPL) exact FY2028 annual revenue and operating margin from its FY2028 Form 10-K.",
+    "memo": "# Apple (AAPL): FY2028 Revenue and Operating Margin\n\n## Executive Summary\n**I can't report FY2028 revenue or operating margin, because my SEC EDGAR search found no FY2028 Form 10-K for Apple.** The latest 10-K it returned covers FY2026, the year ended September 26, 2026 (filed November 3, 2026). I haven't estimated or projected any FY2028 figures.\n\n---\n*Replay excerpt: this demo stores the opening section of the verified live memo recorded during the Phase 2 benchmark.*",
+    "steps": 4,
+    "stopped_reason": "end_turn",
+    "latency_ms": 8803.78,
+    "estimated_cost_usd": 0.04936,
+    "usage": {
+      "input_tokens": 8701,
+      "output_tokens": 1092,
+      "cache_read_input_tokens": 12736,
+      "cache_creation_input_tokens": 0,
+      "total_tokens": 9793,
+      "estimated_cost_usd": 0.046303
+    },
+    "tool_trace": [
+      {
+        "step": 1,
+        "tool": "get_xbrl_facts",
+        "input": {
+          "ticker_or_cik": "AAPL",
+          "metrics": [
+            "revenue",
+            "operating_income"
+          ],
+          "form_types": [
+            "10-K"
+          ],
+          "periods": 3
+        },
+        "status": "ok",
+        "latency_ms": 51.69,
+        "summary": {
+          "cik": "0000320193",
+          "metrics": {
+            "revenue": 3,
+            "operating_income": 3
+          }
+        }
+      },
+      {
+        "step": 1,
+        "tool": "search_filings",
+        "input": {
+          "query": "AAPL",
+          "form_types": [
+            "10-K"
+          ],
+          "limit": 5
+        },
+        "status": "ok",
+        "latency_ms": 8.06,
+        "summary": {
+          "count": 5,
+          "source": "submissions"
+        }
+      },
+      {
+        "step": 2,
+        "tool": "run_calc",
+        "input": {
+          "expression": "margin(158063000000, 478834000000)"
+        },
+        "status": "ok",
+        "latency_ms": 0.07,
+        "summary": {
+          "expression": "margin(158063000000, 478834000000)",
+          "result": 33.00997840587761
+        }
+      },
+      {
+        "step": 3,
+        "tool": "verify_citations",
+        "input": {
+          "claims": [
+            {
+              "label": "AAPL FY2026 revenue",
+              "value": 478834000000,
+              "unit": "USD",
+              "accession_number": "0000320193-26-000026"
+            },
+            {
+              "label": "AAPL FY2026 operating income",
+              "value": 158063000000,
+              "unit": "USD",
+              "accession_number": "0000320193-26-000026"
+            },
+            {
+              "label": "AAPL FY2026 operating margin",
+              "value": 33.00997840587761,
+              "unit": "%",
+              "source_field": "calc"
+            }
+          ]
+        },
+        "status": "ok",
+        "latency_ms": 0.1,
+        "summary": {
+          "total_claims": 3,
+          "counts": {
+            "verified": 3,
+            "mismatch": 0,
+            "unverified": 0
+          },
+          "all_verified": true
+        }
+      }
+    ],
+    "verifications": [],
+    "memo_is_excerpt": true
+  }
+]

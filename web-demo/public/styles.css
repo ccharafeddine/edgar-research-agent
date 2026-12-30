@@ -1,0 +1,121 @@
+:root {
+  --bg: #0b1120;
+  --panel: #111827;
+  --border: #1f2937;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --accent: #3b82f6;
+  --ok: #10b981;
+  --warn: #f59e0b;
+  --err: #ef4444;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+}
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 28px;
+  border-bottom: 1px solid var(--border);
+  background: #0f172a;
+}
+.topbar h1 { margin: 0; font-size: 1.35rem; color: #f9fafb; }
+.subtitle { margin: 4px 0 0; font-size: 0.85rem; color: var(--muted); }
+.subtitle code { color: #93c5fd; }
+.controls { display: flex; align-items: center; gap: 12px; }
+.mode-toggle { display: inline-flex; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 3px; }
+.mode-btn {
+  background: transparent;
+  color: var(--muted);
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.mode-btn.active { background: var(--accent); color: #fff; }
+.mode-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.pill {
+  font-size: 0.78rem;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #1e293b;
+  color: #93c5fd;
+  border: 1px solid #334155;
+}
+.container { max-width: 980px; margin: 24px auto; padding: 0 20px 48px; display: flex; flex-direction: column; gap: 20px; }
+.card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; }
+.card h2 { margin: 0 0 14px; font-size: 1.05rem; color: #f3f4f6; }
+.sample-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.sample-btn {
+  text-align: left;
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.sample-btn:hover { border-color: var(--accent); }
+.sample-tag { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: #60a5fa; font-weight: 700; }
+.sample-title { font-size: 0.86rem; margin-top: 4px; color: #e2e8f0; }
+.ask-form { display: flex; gap: 10px; }
+.ask-form input {
+  flex: 1;
+  padding: 11px 14px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background: #0b1120;
+  color: #f9fafb;
+  font-size: 0.95rem;
+}
+.ask-form button {
+  padding: 11px 18px;
+  border-radius: 8px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ask-form button:disabled { opacity: 0.5; cursor: wait; }
+.hint { margin: 10px 0 0; font-size: 0.8rem; color: var(--muted); }
+.hidden { display: none; }
+.result-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+.telemetry { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.78rem; color: var(--muted); }
+.telemetry span { background: #0f172a; border: 1px solid #1f2937; padding: 3px 8px; border-radius: 6px; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.badge { font-size: 0.76rem; font-weight: 600; padding: 4px 10px; border-radius: 6px; }
+.badge.verified { background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(16,185,129,0.35); }
+.badge.mismatch { background: rgba(239,68,68,0.15); color: #f87171; border: 1px solid rgba(239,68,68,0.35); }
+.badge.refusal { background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid rgba(245,158,11,0.35); }
+.memo {
+  background: #0b1120;
+  border: 1px solid #1f2937;
+  border-radius: 8px;
+  padding: 16px 18px;
+  white-space: pre-wrap;
+  font-size: 0.92rem;
+  color: #e2e8f0;
+}
+.trace-box { margin-top: 14px; font-size: 0.84rem; color: var(--muted); }
+.trace-box summary { cursor: pointer; font-weight: 600; color: #93c5fd; }
+.trace-box pre {
+  background: #0b1120;
+  border: 1px solid #1f2937;
+  border-radius: 8px;
+  padding: 12px;
+  overflow-x: auto;
+  color: #cbd5e1;
+  font-size: 0.78rem;
+}

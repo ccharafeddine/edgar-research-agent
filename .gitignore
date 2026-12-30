@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Local caches & run artifacts
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+runs/*.jsonl
+runs/*_summary.json
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Node / TypeScript
+node_modules/
+.wrangler/
+*.tsbuildinfo

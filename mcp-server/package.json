@@ -1,0 +1,21 @@
+{
+  "name": "edgar-research-mcp",
+  "version": "0.1.0",
+  "description": "Standalone TypeScript MCP server exposing live SEC EDGAR filing search, XBRL Company Facts, and deterministic financial claim verification.",
+  "author": "Chafic Charafeddine <ccharafeddine@protonmail.com>",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "node --test test/mcp.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.0"
+  }
+}

@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-tests-and-replay-evals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -e . --no-deps
+
+      - name: Run offline unit & privacy tests
+        run: pytest -v -k "not test_edgar_live"
+
+      - name: Run 36-case eval harness in CI-safe replay mode
+        run: python -m evals.runner --mode replay --output evals/results_ci_replay.json
+
+  typescript-mcp-and-web-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build standalone TypeScript MCP server
+        working-directory: mcp-server
+        run: |
+          npm ci
+          npm run build
+
+      - name: Build and test TypeScript web demo (CI-safe offline mode)
+        working-directory: web-demo
+        env:
+          SKIP_LIVE_DEMO_TEST: "1"
+        run: |
+          npm ci
+          npm run build
+          npm test
