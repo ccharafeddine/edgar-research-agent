@@ -2,6 +2,8 @@
 
 **Author:** Chafic Charafeddine (`ccharafeddine`)
 
+**Live demo:** [https://edgar.chafic.me](https://edgar.chafic.me) (zero-cost Demo/Replay mode, no Anthropic API key configured)
+
 Thin TypeScript web app built with `@anthropic-ai/sdk`. It runs a multi-step SEC EDGAR tool-use loop (`search_filings`, `get_xbrl_facts`, `verify_financial_claim`) with a tool allowlist, step and USD cost caps, and per-IP rate limiting on the local server.
 
 ## Modes
@@ -42,7 +44,7 @@ The live smoke test is skipped automatically when `SKIP_LIVE_DEMO_TEST=1` is set
    ```powershell
    npx wrangler deploy
    ```
-4. Attach the subdomain: Cloudflare dashboard -> **Workers & Pages** -> **edgar-research-demo** -> **Settings** -> **Domains & Routes** -> **Add** -> **Custom domain** -> `edgar.chafic.me`. (Alternatively, uncomment the `routes` line in `wrangler.toml` before deploying.)
+4. The custom domain is attached automatically: `wrangler.toml` has a top-level `routes = [{ pattern = "edgar.chafic.me", custom_domain = true }]` entry (it must stay above `[assets]`), pinned to the Cloudflare account that hosts `chafic.me`.
 5. Verify: open `https://edgar.chafic.me/api/health` and confirm `modes` is `{ "demo": true, "live": false }`, then click each of the 4 sample queries.
 
 Optional Live Mode later: `npx wrangler secret put ANTHROPIC_API_KEY`. Without that secret, the deployed demo never calls the Anthropic API.

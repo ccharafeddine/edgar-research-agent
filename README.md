@@ -1,6 +1,7 @@
 # EDGAR Research Agent
 
 **Author:** Chafic Charafeddine (`ccharafeddine`)  
+**Live demo:** [https://edgar.chafic.me](https://edgar.chafic.me) (zero-cost Demo/Replay mode)  
 **Stack:** Python 3.13 (`anthropic`, `httpx`, `sqlite3`, `pytest`) · TypeScript / Node 24 (`@modelcontextprotocol/sdk`, `@anthropic-ai/sdk`, `zod`) · GitHub Actions CI
 
 An Applied AI public-filings research agent that pulls live SEC EDGAR filings and XBRL Company Facts, runs AST-safe financial calculations, verifies every numeric claim against tool evidence from the same run, and exposes the workflow across five surfaces: a **Python CLI/Agent**, **reusable Claude Skills**, a **36-case Evaluation Harness**, a **standalone TypeScript MCP Server**, and a **thin TypeScript Web Demo** (with Demo/Replay and Live Claude API modes).
@@ -154,7 +155,7 @@ npm start
 # Open http://127.0.0.1:3000
 ```
 
-**Zero-cost Demo/Replay deploy to `edgar.chafic.me` (Cloudflare Workers):** from `web-demo/`, run `npx wrangler deploy` **without** setting an `ANTHROPIC_API_KEY` secret. The Worker then serves the static UI, reports `modes: { demo: true, live: false }`, and answers every `/api/ask` from the 4 verified replay runs, so hosting costs no Anthropic API spend. Attach the subdomain afterwards under **Workers & Pages -> edgar-research-demo -> Settings -> Domains & Routes -> Add -> Custom domain -> `edgar.chafic.me`**. Live Mode is optional: only if you want it, run `npx wrangler secret put ANTHROPIC_API_KEY`. Full steps: [`web-demo/README.md`](web-demo/README.md).
+**Zero-cost Demo/Replay deploy to `edgar.chafic.me` (Cloudflare Workers):** from `web-demo/`, run `npx wrangler deploy` **without** setting an `ANTHROPIC_API_KEY` secret. The Worker then serves the static UI, reports `modes: { demo: true, live: false }`, and answers every `/api/ask` from the 4 verified replay runs, so hosting costs no Anthropic API spend. The custom domain `edgar.chafic.me` is attached by the top-level `routes` entry in `web-demo/wrangler.toml`, so `npx wrangler deploy` publishes straight to [https://edgar.chafic.me](https://edgar.chafic.me). Live Mode is optional: only if you want it, run `npx wrangler secret put ANTHROPIC_API_KEY`. Full steps: [`web-demo/README.md`](web-demo/README.md).
 
 ---
 

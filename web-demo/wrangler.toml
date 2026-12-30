@@ -1,5 +1,7 @@
 name = "edgar-research-demo"
 main = "src/worker.ts"
+account_id = "4b43269cc0aa6e4496871b21febe1031"
+routes = [{ pattern = "edgar.chafic.me", custom_domain = true }]
 compatibility_date = "2026-12-01"
 compatibility_flags = ["nodejs_compat"]
 
@@ -13,7 +15,5 @@ run_worker_first = ["/api/*"]
 # Zero-cost Demo/Replay deploy: do NOT set ANTHROPIC_API_KEY.
 # Optional Live Mode only: npx wrangler secret put ANTHROPIC_API_KEY
 
-# Custom domain edgar.chafic.me: attach it after deploy in the Cloudflare dashboard
-# (Workers & Pages -> edgar-research-demo -> Settings -> Domains & Routes -> Add -> Custom domain),
-# or uncomment the route below before deploying:
-# routes = [{ pattern = "edgar.chafic.me", custom_domain = true }]
+# Custom domain edgar.chafic.me is attached by the top-level routes entry above.
+# It must stay above [assets]: in TOML, a routes key placed after [assets] is read as an assets field and ignored.
