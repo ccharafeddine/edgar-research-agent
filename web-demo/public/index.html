@@ -3,52 +3,201 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>EDGAR Research Agent — Live &amp; Replay Demo</title>
+  <title>EDGAR Research Desk — Cited SEC Filings Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect x='2.5' y='2.5' width='19' height='19' rx='3.5' stroke='%231E3A5F' stroke-width='1.8' fill='%23F7F5F0'/%3E%3Cpath d='M6.5 8H17.5M6.5 12H14.5M6.5 16H11.5' stroke='%231E3A5F' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='16.5' cy='15.5' r='2.3' fill='%23166534'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
-<body>
-  <header class="topbar">
-    <div>
-      <h1>EDGAR Research Agent</h1>
-      <p class="subtitle">SEC EDGAR &amp; XBRL Research Agent · Built by Chafic Charafeddine (<code>ccharafeddine</code>)</p>
-    </div>
-    <div class="controls">
-      <div class="mode-toggle" role="group" aria-label="Execution mode">
-        <button id="btn-demo" class="mode-btn active" type="button">Demo / Replay</button>
-        <button id="btn-live" class="mode-btn" type="button">Live Claude API</button>
+<body data-audience="analyst">
+  <header class="masthead" role="banner">
+    <div class="masthead-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="3.5" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M6.5 8H17.5M6.5 12H14.5M6.5 16H11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="16.5" cy="15.5" r="2.2" fill="#166534"/>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1>EDGAR Research Desk</h1>
+          <span class="brand-sep" aria-hidden="true">·</span>
+          <p class="brand-sub">Cited SEC Filings Agent · Claude Sonnet</p>
+        </div>
       </div>
-      <span id="health-pill" class="pill">Checking...</span>
+
+      <div class="masthead-controls">
+        <span id="health-pill" class="status-pill" aria-live="polite">
+          <span class="status-dot"></span>
+          <span id="health-pill-text">Loading…</span>
+        </span>
+
+        <div class="audience-toggle" role="group" aria-label="Reading mode">
+          <button id="btn-audience-analyst" class="seg-btn active" type="button" aria-pressed="true" title="Dense analyst workbench (Press G to toggle)">Analyst</button>
+          <button id="btn-audience-guided" class="seg-btn" type="button" aria-pressed="false" title="Adds plain-English verification and formula explainers (Press G to toggle)">Guided</button>
+        </div>
+
+        <button id="btn-tour" class="tour-btn" type="button" title="Open 4-step interactive walkthrough">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M8 7.2V11.2M8 5V5.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span>Tour</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main class="container">
-    <section class="card">
-      <h2>Verified Sample Queries (Phase 2 Live SEC EDGAR Benchmark)</h2>
-      <div id="sample-grid" class="sample-grid"></div>
-
-      <form id="ask-form" class="ask-form">
-        <input id="question-input" type="text" placeholder="Ask about any public company's 10-K, 10-Q, or S-1 metrics..." required />
-        <button id="run-btn" type="submit">Run Research</button>
-      </form>
-      <p id="mode-note" class="hint"></p>
+  <main class="shell">
+    <!-- Instant-Entry Case Switcher -->
+    <section id="cases-section" class="cases-strip" aria-label="Verified SEC EDGAR benchmark cases">
+      <div class="strip-label">
+        <span>Verified Benchmark Briefs</span>
+        <span class="strip-meta">Phase 2 Live SEC EDGAR Runs · Click any brief or press <kbd>1</kbd>–<kbd>4</kbd></span>
+      </div>
+      <div id="sample-grid" class="case-grid"></div>
     </section>
 
-    <section id="result-card" class="card hidden">
-      <div class="result-header">
-        <h2 id="result-title">Research Memo</h2>
-        <div id="telemetry" class="telemetry"></div>
+    <!-- Query Composer Bar -->
+    <section id="composer-section" class="composer-wrap" aria-label="Research query composer">
+      <form id="ask-form" class="composer-bar">
+        <span class="composer-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10.8 10.8L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <input
+          id="question-input"
+          type="text"
+          autocomplete="off"
+          placeholder="Ask about a public company's 10-K revenue, operating margin, or XBRL filing metrics…"
+          aria-label="SEC EDGAR research question"
+          required
+        />
+        <div class="mode-toggle" role="group" aria-label="Execution mode">
+          <button id="btn-demo" class="mode-btn active" type="button">Demo / Replay</button>
+          <button id="btn-live" class="mode-btn" type="button">Live API</button>
+        </div>
+        <button id="run-btn" class="run-btn" type="submit">Load Replay</button>
+      </form>
+
+      <div class="composer-foot">
+        <p id="mode-note" class="mode-note"></p>
+        <div class="shortcut-hints" aria-label="Keyboard shortcuts">
+          <span><kbd>/</kbd> Focus</span>
+          <span><kbd>1</kbd>–<kbd>4</kbd> Cases</span>
+          <span><kbd>C</kbd> Claims</span>
+          <span><kbd>T</kbd> Trace</span>
+          <span><kbd>G</kbd> Guided</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom-query notice banner (shown in Demo mode for custom text) -->
+    <section id="demo-banner" class="demo-banner hidden" role="status" aria-live="polite"></section>
+
+    <!-- Two-Pane Research Workbench -->
+    <section id="result-card" class="workbench" aria-label="Research workbench">
+      <!-- Left Pane: Filing Research Memo -->
+      <div id="memo-pane" class="pane memo-pane">
+        <div class="memo-header">
+          <div class="memo-identity">
+            <span id="entity-pill" class="entity-pill">AAPL · Form 10-K</span>
+            <span id="status-stamp" class="stamp verified">VERIFIED</span>
+          </div>
+          <div id="telemetry" class="telemetry" aria-label="Run telemetry"></div>
+        </div>
+
+        <div id="guided-banner" class="guided-banner hidden">
+          <strong>Guided Mode</strong> — Plain-English verification notes and formula breakdowns are active. Hover or click any <span class="sample-underline">underlined finance term</span> for a quick definition.
+        </div>
+
+        <div id="kpi-strip" class="kpi-strip" aria-label="Key financial metrics"></div>
+
+        <article id="memo-output" class="memo-body"></article>
+
+        <div id="summary-table-wrap" class="summary-table-wrap hidden">
+          <div class="section-subhead">
+            <h3>Verified Financial Schedule</h3>
+            <span class="section-submeta">Cross-checked against SEC EDGAR <button type="button" class="term-tip" data-term="XBRL">XBRL</button> &amp; deterministic Python calculations</span>
+          </div>
+          <div class="table-scroll">
+            <table id="summary-table" class="fin-table">
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th>Period</th>
+                  <th class="num">Reported Value</th>
+                  <th>Source / Formula</th>
+                  <th>Citation</th>
+                </tr>
+              </thead>
+              <tbody id="summary-table-body"></tbody>
+            </table>
+          </div>
+        </div>
       </div>
 
-      <div id="badges" class="badges"></div>
+      <!-- Right Pane: Evidence & Trace Inspector -->
+      <aside id="inspector-pane" class="pane inspector-pane" aria-label="Evidence and tool trace inspector">
+        <div class="inspector-tabs" role="tablist" aria-label="Inspector views">
+          <button id="tab-claims" class="insp-tab active" type="button" role="tab" aria-selected="true" aria-controls="panel-claims">
+            <span>Verified Claims</span>
+            <span id="claims-count" class="tab-count">0</span>
+          </button>
+          <button id="tab-trace" class="insp-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-trace">
+            <span>Tool Trace</span>
+            <span id="trace-count" class="tab-count">0</span>
+          </button>
+        </div>
 
-      <article id="memo-output" class="memo"></article>
+        <div id="panel-claims" class="inspector-panel" role="tabpanel" aria-labelledby="tab-claims">
+          <div id="claims-list" class="claims-list"></div>
+        </div>
 
-      <details class="trace-box">
-        <summary>Step-by-Step Tool Trace (<span id="trace-count">0</span> calls)</summary>
-        <pre id="trace-output"></pre>
-      </details>
+        <div id="panel-trace" class="inspector-panel hidden" role="tabpanel" aria-labelledby="tab-trace">
+          <div id="trace-timeline" class="trace-timeline"></div>
+        </div>
+      </aside>
     </section>
   </main>
+
+  <footer class="desk-footer">
+    <div class="desk-footer-inner">
+      <span>EDGAR Research Agent · Built by Chafic Charafeddine (<code>ccharafeddine</code>)</span>
+      <span>Public SEC EDGAR XBRL Filings · Zero-Cost Demo / Replay Architecture</span>
+    </div>
+  </footer>
+
+  <!-- Floating finance-term tooltip popover -->
+  <div id="term-popover" class="term-popover hidden" role="tooltip" aria-hidden="true">
+    <div class="term-popover-head">
+      <span id="term-popover-title" class="term-popover-title"></span>
+      <button id="term-popover-close" class="term-popover-close" type="button" aria-label="Close definition">&times;</button>
+    </div>
+    <p id="term-popover-body" class="term-popover-body"></p>
+  </div>
+
+  <!-- Optional 4-step Guided Tour overlay (never opens automatically) -->
+  <div id="tour-backdrop" class="tour-backdrop hidden" aria-hidden="true"></div>
+  <div id="tour-popover" class="tour-popover hidden" role="dialog" aria-modal="true" aria-labelledby="tour-title">
+    <div class="tour-top">
+      <span id="tour-step-label" class="tour-step-label">Step 1 of 4</span>
+      <button id="tour-close" class="tour-close" type="button" aria-label="Close tour">&times;</button>
+    </div>
+    <h3 id="tour-title" class="tour-title"></h3>
+    <p id="tour-body" class="tour-body"></p>
+    <div class="tour-actions">
+      <button id="tour-skip" class="tour-link" type="button">Skip tour</button>
+      <div class="tour-nav">
+        <button id="tour-prev" class="tour-btn-sec" type="button">Back</button>
+        <button id="tour-next" class="tour-btn-pri" type="button">Next</button>
+      </div>
+    </div>
+  </div>
 
   <script src="/app.js" type="module"></script>
 </body>
